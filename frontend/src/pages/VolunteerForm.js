@@ -28,7 +28,10 @@ const VolunteerForm = () => {
       const res = await axios.get(`${API}/events/${eventId}`);
       setEvent(res.data);
     } catch (error) {
-      // Event lookup failure is non-blocking; the form still works
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Volunteer form: failed to load event', error);
+      }
+      // Non-blocking: form still works without the event header
     }
   }, [eventId]);
 

@@ -136,11 +136,13 @@ const Home = () => {
           </div>
         </div>
 
-        {loading ? (
+        {loading && (
           <div className="text-center py-12" data-testid="events-loading">
             <div className="text-white/80 text-lg">Loading events...</div>
           </div>
-        ) : events.length === 0 ? (
+        )}
+
+        {!loading && events.length === 0 && (
           <div className="text-center py-12 bg-white/10 border border-white/20 p-8" data-testid="no-events">
             <Ticket size={64} weight="duotone" className="text-white/80 mx-auto mb-4" />
             <p className="text-white/80 text-lg">No events available at the moment.</p>
@@ -150,7 +152,9 @@ const Home = () => {
               </Link>
             )}
           </div>
-        ) : (
+        )}
+
+        {!loading && events.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="events-grid">
             {events.map((event) => (
               <Link

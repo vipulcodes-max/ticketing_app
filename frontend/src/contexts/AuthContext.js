@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext, useCallback } from 'react';
+import React, { createContext, useState, useEffect, useContext, useCallback, useMemo } from 'react';
 import axios from 'axios';
 
 const AuthContext = createContext();
@@ -61,8 +61,13 @@ export const AuthProvider = ({ children }) => {
     setUser(false);
   };
 
+  const contextValue = useMemo(
+    () => ({ user, loading, register, login, logout, checkAuth }),
+    [user, loading, checkAuth]
+  );
+
   return (
-    <AuthContext.Provider value={{ user, loading, register, login, logout, checkAuth }}>
+    <AuthContext.Provider value={contextValue}>
       {children}
     </AuthContext.Provider>
   );

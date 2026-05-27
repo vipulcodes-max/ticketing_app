@@ -13,22 +13,21 @@ import BookingConfirmation from './pages/BookingConfirmation';
 import VolunteerForm from './pages/VolunteerForm';
 import '@/App.css';
 
+const TOASTER_OPTIONS = {
+  style: {
+    background: '#003fa3',
+    color: '#ffffff',
+    border: '1px solid #2DE0B0',
+  },
+  className: 'font-sans',
+};
+
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <div className="App">
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              style: {
-                background: '#003fa3',
-                color: '#ffffff',
-                border: '1px solid #2DE0B0',
-              },
-              className: 'font-sans',
-            }}
-          />
+          <Toaster position="top-right" toastOptions={TOASTER_OPTIONS} />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />

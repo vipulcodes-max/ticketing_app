@@ -58,11 +58,13 @@ const MyBookings = () => {
           My Bookings
         </h1>
 
-        {loading ? (
+        {loading && (
           <div className="text-center py-12" data-testid="bookings-loading">
             <div className="text-white/80 text-lg">Loading bookings...</div>
           </div>
-        ) : bookings.length === 0 ? (
+        )}
+
+        {!loading && bookings.length === 0 && (
           <div className="text-center py-12 bg-white/10 border border-white/20 p-8" data-testid="no-bookings">
             <Ticket size={64} weight="duotone" className="text-white/80 mx-auto mb-4" />
             <p className="text-white/80 text-lg mb-4">No bookings yet.</p>
@@ -70,7 +72,9 @@ const MyBookings = () => {
               Browse Events
             </Link>
           </div>
-        ) : (
+        )}
+
+        {!loading && bookings.length > 0 && (
           <div className="space-y-6" data-testid="bookings-list">
             {bookings.map((booking) => (
               <div

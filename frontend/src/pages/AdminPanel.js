@@ -371,15 +371,17 @@ const AdminPanel = () => {
           <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
             Events
           </h2>
-          {loading ? (
+          {loading && (
             <div className="text-center py-12">
               <div className="text-white/80 text-lg">Loading...</div>
             </div>
-          ) : events.length === 0 ? (
+          )}
+          {!loading && events.length === 0 && (
             <div className="text-center py-12 bg-white/10 border border-white/20 p-8">
               <p className="text-white/80 text-lg">No events created yet.</p>
             </div>
-          ) : (
+          )}
+          {!loading && events.length > 0 && (
             <div className="space-y-4" data-testid="events-list">
               {events.map((event) => (
                 <div
