@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'sonner';
@@ -23,9 +23,18 @@ const VolunteerForm = () => {
     skills: '',
   });
 
-  useEffect(() => {
-    axios.get(`${API}/events/${eventId}`).then((res) => setEvent(res.data)).catch(() => {});
+  const fetchEvent = useCallback(async () => {
+    try {
+      const res = await axios.get(`${API}/events/${eventId}`);
+      setEvent(res.data);
+    } catch (error) {
+      // Event lookup failure is non-blocking; the form still works
+    }
   }, [eventId]);
+
+  useEffect(() => {
+    fetchEvent();
+  }, [fetchEvent]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });

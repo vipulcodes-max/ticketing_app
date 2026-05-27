@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { QRCodeSVG } from 'qrcode.react';
@@ -13,22 +13,24 @@ const BookingConfirmation = () => {
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchBooking();
-  }, [bookingId]);
-
-  const fetchBooking = async () => {
+  const fetchBooking = useCallback(async () => {
     try {
       const { data } = await axios.get(`${API}/bookings/${bookingId}`);
       setBooking(data);
       const eventRes = await axios.get(`${API}/events/${data.event_id}`);
       setEvent(eventRes.data);
     } catch (error) {
-      console.error('Error fetching booking:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error fetching booking:', error);
+      }
     } finally {
       setLoading(false);
     }
-  };
+  }, [bookingId]);
+
+  useEffect(() => {
+    fetchBooking();
+  }, [fetchBooking]);
 
   const handleDownloadTicket = () => {
     const svg = document.getElementById('booking-qr-code');

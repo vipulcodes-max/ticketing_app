@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth, formatApiErrorDetail } from '../contexts/AuthContext';
@@ -26,20 +26,12 @@ const AdminPanel = () => {
     rows: 10,
     seats_per_row: 10,
     ticket_types: [
-      { name: 'Regular', price: 500, color: '#2DE0B0', available_count: 50 },
-      { name: 'VIP', price: 1000, color: '#2DE0B0', available_count: 30 },
+      { _uid: 'tt-1', name: 'Regular', price: 500, color: '#2DE0B0', available_count: 50 },
+      { _uid: 'tt-2', name: 'VIP', price: 1000, color: '#2DE0B0', available_count: 30 },
     ],
   });
 
-  useEffect(() => {
-    if (!user || user.role !== 'admin') {
-      navigate('/');
-      return;
-    }
-    fetchData();
-  }, [user]);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       const [eventsRes, bookingsRes, volunteersRes] = await Promise.all([
         axios.get(`${API}/events`),
@@ -50,12 +42,22 @@ const AdminPanel = () => {
       setBookings(bookingsRes.data);
       setVolunteers(volunteersRes.data);
     } catch (error) {
-      console.error('Error fetching data:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error fetching data:', error);
+      }
       toast.error('Failed to load data');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!user || user.role !== 'admin') {
+      navigate('/');
+      return;
+    }
+    fetchData();
+  }, [user, navigate, fetchData]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -71,7 +73,7 @@ const AdminPanel = () => {
   const addTicketType = () => {
     setFormData({
       ...formData,
-      ticket_types: [...formData.ticket_types, { name: '', price: 0, color: '#2DE0B0', available_count: 0 }],
+      ticket_types: [...formData.ticket_types, { _uid: `tt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name: '', price: 0, color: '#2DE0B0', available_count: 0 }],
     });
   };
 
@@ -88,6 +90,8 @@ const AdminPanel = () => {
         rows: parseInt(formData.rows),
         seats_per_row: parseInt(formData.seats_per_row),
         total_seats: parseInt(formData.rows) * parseInt(formData.seats_per_row),
+        // Strip frontend-only _uid before sending to backend
+        ticket_types: formData.ticket_types.map(({ _uid, ...rest }) => rest),
       };
       await axios.post(`${API}/events`, payload, { withCredentials: true });
       toast.success('Event created successfully!');
@@ -104,12 +108,14 @@ const AdminPanel = () => {
         rows: 10,
         seats_per_row: 10,
         ticket_types: [
-          { name: 'Regular', price: 500, color: '#2DE0B0', available_count: 50 },
-          { name: 'VIP', price: 1000, color: '#2DE0B0', available_count: 30 },
+          { _uid: 'tt-1', name: 'Regular', price: 500, color: '#2DE0B0', available_count: 50 },
+          { _uid: 'tt-2', name: 'VIP', price: 1000, color: '#2DE0B0', available_count: 30 },
         ],
       });
     } catch (error) {
-      console.error('Error creating event:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error creating event:', error);
+      }
       toast.error(formatApiErrorDetail(error.response?.data?.detail) || 'Failed to create event');
     }
   };
@@ -121,7 +127,9 @@ const AdminPanel = () => {
       toast.success('Event deleted successfully');
       fetchData();
     } catch (error) {
-      console.error('Error deleting event:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error deleting event:', error);
+      }
       toast.error('Failed to delete event');
     }
   };
@@ -287,7 +295,7 @@ const AdminPanel = () => {
               <div>
                 <label className="block text-sm font-medium text-[#ffffff] mb-4 uppercase tracking-wide">Ticket Types</label>
                 {formData.ticket_types.map((ticket, index) => (
-                  <div key={index} className="grid md:grid-cols-5 gap-4 mb-4 items-end">
+                  <div key={ticket._uid || `tt-${index}`} className="grid md:grid-cols-5 gap-4 mb-4 items-end">
                     <input
                       type="text"
                       placeholder="Name"

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth, formatApiErrorDetail } from '../contexts/AuthContext';
@@ -20,9 +20,26 @@ const EventDetail = () => {
   const [showCheckout, setShowCheckout] = useState(false);
   const [processing, setProcessing] = useState(false);
 
+  const fetchEvent = useCallback(async () => {
+    try {
+      const { data } = await axios.get(`${API}/events/${eventId}`);
+      setEvent(data);
+      if (data.ticket_types.length > 0) {
+        setSelectedTicketType(data.ticket_types[0].name);
+      }
+    } catch (error) {
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error fetching event:', error);
+      }
+      toast.error('Failed to load event details');
+    } finally {
+      setLoading(false);
+    }
+  }, [eventId]);
+
   useEffect(() => {
     fetchEvent();
-  }, [eventId]);
+  }, [fetchEvent]);
 
   useEffect(() => {
     // Load Razorpay script
@@ -34,21 +51,6 @@ const EventDetail = () => {
       document.body.removeChild(script);
     };
   }, []);
-
-  const fetchEvent = async () => {
-    try {
-      const { data } = await axios.get(`${API}/events/${eventId}`);
-      setEvent(data);
-      if (data.ticket_types.length > 0) {
-        setSelectedTicketType(data.ticket_types[0].name);
-      }
-    } catch (error) {
-      console.error('Error fetching event:', error);
-      toast.error('Failed to load event details');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const toggleSeat = (seat) => {
     if (seat.status !== 'available') return;
@@ -150,7 +152,9 @@ const EventDetail = () => {
       const razorpay = new window.Razorpay(options);
       razorpay.open();
     } catch (error) {
-      console.error('Payment error:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Payment error:', error);
+      }
       toast.error(formatApiErrorDetail(error.response?.data?.detail) || 'Payment failed');
       setProcessing(false);
     }

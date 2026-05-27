@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
@@ -13,25 +13,27 @@ const MyBookings = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
+  const fetchBookings = useCallback(async () => {
+    try {
+      const { data } = await axios.get(`${API}/bookings/my-bookings`, { withCredentials: true });
+      setBookings(data);
+    } catch (error) {
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error fetching bookings:', error);
+      }
+      toast.error('Failed to load bookings');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (!user) {
       navigate('/login');
       return;
     }
     fetchBookings();
-  }, [user]);
-
-  const fetchBookings = async () => {
-    try {
-      const { data } = await axios.get(`${API}/bookings/my-bookings`, { withCredentials: true });
-      setBookings(data);
-    } catch (error) {
-      console.error('Error fetching bookings:', error);
-      toast.error('Failed to load bookings');
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [user, navigate, fetchBookings]);
 
   return (
     <div className="min-h-screen bg-[#0E6FFF]" data-testid="my-bookings-page">

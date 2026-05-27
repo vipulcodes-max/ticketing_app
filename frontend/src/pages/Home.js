@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
@@ -11,20 +11,22 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
   const { user, logout } = useAuth();
 
-  useEffect(() => {
-    fetchEvents();
-  }, []);
-
-  const fetchEvents = async () => {
+  const fetchEvents = useCallback(async () => {
     try {
       const { data } = await axios.get(`${API}/events`);
       setEvents(data);
     } catch (error) {
-      console.error('Error fetching events:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error fetching events:', error);
+      }
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchEvents();
+  }, [fetchEvents]);
 
   return (
     <div className="min-h-screen bg-[#0E6FFF]">
@@ -179,9 +181,9 @@ const Home = () => {
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {event.ticket_types.map((ticket, idx) => (
+                    {event.ticket_types.map((ticket) => (
                       <span
-                        key={idx}
+                        key={`${event.id}-${ticket.name}`}
                         className="px-3 py-1 text-xs font-medium border uppercase tracking-wide"
                         style={{
                           borderColor: ticket.color,
