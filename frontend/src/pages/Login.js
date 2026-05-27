@@ -27,13 +27,13 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#0a0e1a] p-4">
       <div className="absolute inset-0 bg-texture" />
-      <div className="w-full max-w-md bg-[#18181b] border border-[#27272a] p-8 relative z-10" data-testid="login-form">
-        <h1 className="text-4xl font-bold mb-2 text-[#fafafa] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+      <div className="w-full max-w-md bg-[#131a2b] border border-[#1c2540] p-8 relative z-10" data-testid="login-form">
+        <h1 className="text-4xl font-bold mb-2 text-[#e6f4f1] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
           Sign In
         </h1>
-        <p className="text-[#a1a1aa] mb-8">Welcome back to the platform</p>
+        <p className="text-[#94a3b8] mb-8">Welcome back to the platform</p>
 
         {error && (
           <div className="bg-[#ff3b30] bg-opacity-10 border border-[#ff3b30] text-[#ff3b30] p-3 mb-4 text-sm" data-testid="login-error">
@@ -43,17 +43,17 @@ const Login = () => {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">
+            <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">
               Email
             </label>
             <div className="relative">
-              <Envelope className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#a1a1aa]" size={20} weight="duotone" />
+              <Envelope className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#94a3b8]" size={20} weight="duotone" />
               <input
                 data-testid="login-email-input"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                 placeholder="you@example.com"
                 required
               />
@@ -61,17 +61,17 @@ const Login = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">
+            <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#a1a1aa]" size={20} weight="duotone" />
+              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#94a3b8]" size={20} weight="duotone" />
               <input
                 data-testid="login-password-input"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-10 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                 placeholder="••••••••"
                 required
               />
@@ -82,21 +82,21 @@ const Login = () => {
             data-testid="login-submit-button"
             type="submit"
             disabled={loading}
-            className="w-full btn-volt py-3 px-6 text-base font-bold uppercase tracking-wide disabled:opacity-50"
+            className="w-full btn-primary py-3 px-6 text-base font-bold uppercase tracking-wide disabled:opacity-50"
           >
             {loading ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-[#a1a1aa]">
+        <p className="mt-6 text-center text-[#94a3b8]">
           Don't have an account?{' '}
-          <Link to="/register" className="text-[#e0ff00] hover:underline" data-testid="register-link">
+          <Link to="/register" className="text-[#3b82f6] hover:underline" data-testid="register-link">
             Create Account
           </Link>
         </p>
 
         <p className="mt-4 text-center">
-          <Link to="/" className="text-[#00f0ff] hover:underline text-sm" data-testid="guest-checkout-link">
+          <Link to="/" className="text-[#5eead4] hover:underline text-sm" data-testid="guest-checkout-link">
             Continue as Guest
           </Link>
         </p>

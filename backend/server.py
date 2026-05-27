@@ -71,6 +71,7 @@ async def get_current_user(request: Request) -> dict:
         if not user:
             raise HTTPException(status_code=401, detail="User not found")
         user["_id"] = str(user["_id"])
+        user["id"] = user["_id"]
         user.pop("password_hash", None)
         return user
     except jwt.ExpiredSignatureError:
@@ -244,8 +245,8 @@ async def login(input: LoginInput, response: Response, request: Request):
 
 @api_router.post("/auth/logout")
 async def logout(response: Response, user: dict = Depends(get_current_user)):
-    response.delete_cookie("access_token", path="/")
-    response.delete_cookie("refresh_token", path="/")
+    response.delete_cookie("access_token", path="/", samesite="lax")
+    response.delete_cookie("refresh_token", path="/", samesite="lax")
     return {"message": "Logged out successfully"}
 
 @api_router.get("/auth/me")
@@ -378,10 +379,14 @@ async def create_booking(booking: BookingInput, request: Request):
     }
     result = await db.bookings.insert_one(booking_doc)
     
-    # Reserve seats temporarily (15 min hold)
+    # Reserve seats temporarily (15 min hold) - iterate and mark each selected seat
+    updated_seats = event["seats"]
+    for seat in updated_seats:
+        if f"{seat['row']}{seat['number']}" in seat_identifiers:
+            seat["status"] = "reserved"
     await db.events.update_one(
         {"_id": ObjectId(booking.event_id)},
-        {"$set": {f"seats.$[elem].status": "reserved" for elem in seat_identifiers}}
+        {"$set": {"seats": updated_seats}}
     )
     
     return {

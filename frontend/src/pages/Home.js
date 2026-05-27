@@ -27,15 +27,15 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="min-h-screen bg-[#0a0e1a]">
       <div className="absolute inset-0 bg-texture" />
       
       {/* Header */}
-      <header className="relative z-10 border-b border-[#27272a] bg-[#18181b]">
+      <header className="relative z-10 border-b border-[#1c2540] bg-[#131a2b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2" data-testid="home-logo">
-            <Ticket size={32} weight="duotone" className="text-[#e0ff00]" />
-            <span className="text-2xl font-bold text-[#fafafa] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+            <Ticket size={32} weight="duotone" className="text-[#3b82f6]" />
+            <span className="text-2xl font-bold text-[#e6f4f1] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
               QuickTix
             </span>
           </Link>
@@ -47,7 +47,7 @@ const Home = () => {
                   <Link
                     to="/admin"
                     data-testid="admin-panel-link"
-                    className="px-4 py-2 text-[#fafafa] hover:text-[#e0ff00] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
+                    className="px-4 py-2 text-[#e6f4f1] hover:text-[#3b82f6] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
                   >
                     Admin Panel
                   </Link>
@@ -55,18 +55,18 @@ const Home = () => {
                 <Link
                   to="/my-bookings"
                   data-testid="my-bookings-link"
-                  className="px-4 py-2 text-[#fafafa] hover:text-[#e0ff00] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
+                  className="px-4 py-2 text-[#e6f4f1] hover:text-[#3b82f6] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
                 >
                   My Bookings
                 </Link>
-                <div className="flex items-center gap-2 px-4 py-2 bg-[#27272a] border border-[#27272a]">
-                  <UserIcon size={16} weight="duotone" className="text-[#00f0ff]" />
-                  <span className="text-[#fafafa] text-sm">{user.name}</span>
+                <div className="flex items-center gap-2 px-4 py-2 bg-[#1c2540] border border-[#1c2540]">
+                  <UserIcon size={16} weight="duotone" className="text-[#5eead4]" />
+                  <span className="text-[#e6f4f1] text-sm">{user.name}</span>
                 </div>
                 <button
                   onClick={logout}
                   data-testid="logout-button"
-                  className="px-4 py-2 text-[#ff3b30] hover:bg-[#27272a] transition-colors duration-200 uppercase text-sm tracking-wide font-medium flex items-center gap-2"
+                  className="px-4 py-2 text-[#ff3b30] hover:bg-[#1c2540] transition-colors duration-200 uppercase text-sm tracking-wide font-medium flex items-center gap-2"
                 >
                   <SignOut size={16} weight="duotone" />
                   Logout
@@ -77,14 +77,14 @@ const Home = () => {
                 <Link
                   to="/login"
                   data-testid="login-header-link"
-                  className="px-4 py-2 text-[#fafafa] hover:text-[#e0ff00] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
+                  className="px-4 py-2 text-[#e6f4f1] hover:text-[#3b82f6] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/register"
                   data-testid="register-header-link"
-                  className="px-6 py-2 btn-volt uppercase text-sm tracking-wide font-bold"
+                  className="px-6 py-2 btn-primary uppercase text-sm tracking-wide font-bold"
                 >
                   Get Started
                 </Link>
@@ -95,15 +95,15 @@ const Home = () => {
       </header>
 
       {/* Hero Section */}
-      <div className="relative z-10 bg-[#18181b] border-b border-[#27272a]">
+      <div className="relative z-10 bg-[#131a2b] border-b border-[#1c2540]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="max-w-3xl">
-            <h1 className="text-5xl lg:text-6xl font-bold text-[#fafafa] mb-6 uppercase tracking-tight leading-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="hero-title">
+            <h1 className="text-5xl lg:text-6xl font-bold text-[#e6f4f1] mb-6 uppercase tracking-tight leading-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="hero-title">
               Book Events.
               <br />
-              <span className="text-[#e0ff00]">Pay Instantly.</span>
+              <span className="text-[#3b82f6]">Pay Instantly.</span>
             </h1>
-            <p className="text-lg lg:text-xl text-[#a1a1aa] leading-relaxed">
+            <p className="text-lg lg:text-xl text-[#94a3b8] leading-relaxed">
               Secure your spot at the hottest events with seamless UPI payments powered by Razorpay. Book now, party later.
             </p>
           </div>
@@ -113,21 +113,21 @@ const Home = () => {
       {/* Events Grid */}
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="mb-8">
-          <h2 className="text-3xl lg:text-4xl font-bold text-[#fafafa] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="events-section-title">
+          <h2 className="text-3xl lg:text-4xl font-bold text-[#e6f4f1] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="events-section-title">
             Upcoming Events
           </h2>
         </div>
 
         {loading ? (
           <div className="text-center py-12" data-testid="events-loading">
-            <div className="text-[#a1a1aa] text-lg">Loading events...</div>
+            <div className="text-[#94a3b8] text-lg">Loading events...</div>
           </div>
         ) : events.length === 0 ? (
-          <div className="text-center py-12 bg-[#18181b] border border-[#27272a] p-8" data-testid="no-events">
-            <Ticket size={64} weight="duotone" className="text-[#a1a1aa] mx-auto mb-4" />
-            <p className="text-[#a1a1aa] text-lg">No events available at the moment.</p>
+          <div className="text-center py-12 bg-[#131a2b] border border-[#1c2540] p-8" data-testid="no-events">
+            <Ticket size={64} weight="duotone" className="text-[#94a3b8] mx-auto mb-4" />
+            <p className="text-[#94a3b8] text-lg">No events available at the moment.</p>
             {user?.role === 'admin' && (
-              <Link to="/admin" className="inline-block mt-4 px-6 py-3 btn-volt uppercase text-sm tracking-wide font-bold">
+              <Link to="/admin" className="inline-block mt-4 px-6 py-3 btn-primary uppercase text-sm tracking-wide font-bold">
                 Create Event
               </Link>
             )}
@@ -141,7 +141,7 @@ const Home = () => {
                 className="event-card overflow-hidden group"
                 data-testid={`event-card-${event.id}`}
               >
-                <div className="aspect-video overflow-hidden bg-[#27272a]">
+                <div className="aspect-video overflow-hidden bg-[#1c2540]">
                   <img
                     src={event.image_url}
                     alt={event.title}
@@ -149,16 +149,16 @@ const Home = () => {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-[#fafafa] mb-3 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                  <h3 className="text-xl font-bold text-[#e6f4f1] mb-3 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
                     {event.title}
                   </h3>
-                  <div className="space-y-2 text-sm text-[#a1a1aa]">
+                  <div className="space-y-2 text-sm text-[#94a3b8]">
                     <div className="flex items-center gap-2">
-                      <CalendarBlank size={16} weight="duotone" className="text-[#00f0ff]" />
+                      <CalendarBlank size={16} weight="duotone" className="text-[#5eead4]" />
                       <span>{event.date} at {event.time}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin size={16} weight="duotone" className="text-[#00f0ff]" />
+                      <MapPin size={16} weight="duotone" className="text-[#5eead4]" />
                       <span>{event.venue}</span>
                     </div>
                   </div>
@@ -184,9 +184,9 @@ const Home = () => {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-[#27272a] bg-[#18181b] mt-16">
+      <footer className="relative z-10 border-t border-[#1c2540] bg-[#131a2b] mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center text-[#a1a1aa] text-sm">
+          <div className="text-center text-[#94a3b8] text-sm">
             <p>&copy; 2026 QuickTix. Powered by Razorpay.</p>
           </div>
         </div>

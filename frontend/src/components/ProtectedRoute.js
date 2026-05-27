@@ -6,8 +6,8 @@ export const ProtectedRoute = ({ children, adminOnly = false }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a]">
-        <div className="text-[#fafafa] text-lg">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center bg-[#0a0e1a]">
+        <div className="text-[#e6f4f1] text-lg">Loading...</div>
       </div>
     );
   }

@@ -11,8 +11,8 @@ body {
   font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #0a0a0a;
-  color: #fafafa;
+  background-color: #0a0e1a;
+  color: #e6f4f1;
 }
 
 code {
@@ -26,25 +26,25 @@ h1, h2, h3, h4, h5, h6 {
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 72 100% 50%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 186 100% 50%;
-    --secondary-foreground: 0 0% 0%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 63%;
-    --accent: 72 100% 50%;
-    --accent-foreground: 0 0% 0%;
+    --background: 220 40% 8%;
+    --foreground: 175 30% 95%;
+    --card: 220 30% 13%;
+    --card-foreground: 175 30% 95%;
+    --popover: 220 30% 13%;
+    --popover-foreground: 175 30% 95%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 168 76% 65%;
+    --secondary-foreground: 220 40% 8%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 175 15% 70%;
+    --accent: 168 76% 65%;
+    --accent-foreground: 220 40% 8%;
     --destructive: 0 86% 59%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 72 100% 50%;
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 217 91% 60%;
     --radius: 0rem;
   }
 }
@@ -59,23 +59,26 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @layer utilities {
-  .text-volt {
-    color: #e0ff00;
+  .text-blue-primary {
+    color: #3b82f6;
   }
-  .bg-volt {
-    background-color: #e0ff00;
+  .bg-blue-primary {
+    background-color: #3b82f6;
   }
-  .text-cyan-accent {
-    color: #00f0ff;
+  .text-mint {
+    color: #5eead4;
+  }
+  .bg-mint {
+    background-color: #5eead4;
   }
   .bg-surface {
-    background-color: #18181b;
+    background-color: #131a2b;
   }
   .bg-surface-high {
-    background-color: #27272a;
+    background-color: #1c2540;
   }
-  .border-zinc-800 {
-    border-color: #27272a;
+  .border-subtle {
+    border-color: #1f2a44;
   }
 }
 

@@ -25,8 +25,8 @@ const AdminPanel = () => {
     rows: 10,
     seats_per_row: 10,
     ticket_types: [
-      { name: 'Regular', price: 500, color: '#a1a1aa', available_count: 50 },
-      { name: 'VIP', price: 1000, color: '#00f0ff', available_count: 30 },
+      { name: 'Regular', price: 500, color: '#94a3b8', available_count: 50 },
+      { name: 'VIP', price: 1000, color: '#5eead4', available_count: 30 },
     ],
   });
 
@@ -68,7 +68,7 @@ const AdminPanel = () => {
   const addTicketType = () => {
     setFormData({
       ...formData,
-      ticket_types: [...formData.ticket_types, { name: '', price: 0, color: '#a1a1aa', available_count: 0 }],
+      ticket_types: [...formData.ticket_types, { name: '', price: 0, color: '#94a3b8', available_count: 0 }],
     });
   };
 
@@ -101,8 +101,8 @@ const AdminPanel = () => {
         rows: 10,
         seats_per_row: 10,
         ticket_types: [
-          { name: 'Regular', price: 500, color: '#a1a1aa', available_count: 50 },
-          { name: 'VIP', price: 1000, color: '#00f0ff', available_count: 30 },
+          { name: 'Regular', price: 500, color: '#94a3b8', available_count: 50 },
+          { name: 'VIP', price: 1000, color: '#5eead4', available_count: 30 },
         ],
       });
     } catch (error) {
@@ -128,16 +128,16 @@ const AdminPanel = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]" data-testid="admin-panel">
+    <div className="min-h-screen bg-[#0a0e1a]" data-testid="admin-panel">
       <div className="absolute inset-0 bg-texture" />
 
       {/* Header */}
-      <header className="relative z-10 border-b border-[#27272a] bg-[#18181b]">
+      <header className="relative z-10 border-b border-[#1c2540] bg-[#131a2b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <button
             onClick={() => navigate('/')}
             data-testid="back-to-home-button"
-            className="flex items-center gap-2 text-[#fafafa] hover:text-[#e0ff00] transition-colors duration-200"
+            className="flex items-center gap-2 text-[#e6f4f1] hover:text-[#3b82f6] transition-colors duration-200"
           >
             <ArrowLeft size={24} weight="duotone" />
             <span className="uppercase text-sm tracking-wide font-medium">Back to Home</span>
@@ -145,7 +145,7 @@ const AdminPanel = () => {
           <button
             onClick={() => setShowCreateForm(!showCreateForm)}
             data-testid="create-event-button"
-            className="px-6 py-2 btn-volt uppercase text-sm tracking-wide font-bold flex items-center gap-2"
+            className="px-6 py-2 btn-primary uppercase text-sm tracking-wide font-bold flex items-center gap-2"
           >
             <Plus size={20} weight="bold" />
             Create Event
@@ -154,68 +154,68 @@ const AdminPanel = () => {
       </header>
 
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl lg:text-5xl font-bold text-[#fafafa] mb-8 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+        <h1 className="text-4xl lg:text-5xl font-bold text-[#e6f4f1] mb-8 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
           Admin Panel
         </h1>
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12" data-testid="admin-stats">
-          <div className="bg-[#18181b] border border-[#27272a] p-6">
-            <div className="text-[#a1a1aa] text-sm uppercase tracking-wide mb-2">Total Events</div>
-            <div className="text-4xl font-bold text-[#e0ff00]">{events.length}</div>
+          <div className="bg-[#131a2b] border border-[#1c2540] p-6">
+            <div className="text-[#94a3b8] text-sm uppercase tracking-wide mb-2">Total Events</div>
+            <div className="text-4xl font-bold text-[#3b82f6]">{events.length}</div>
           </div>
-          <div className="bg-[#18181b] border border-[#27272a] p-6">
-            <div className="text-[#a1a1aa] text-sm uppercase tracking-wide mb-2">Total Bookings</div>
-            <div className="text-4xl font-bold text-[#00f0ff]">{bookings.length}</div>
+          <div className="bg-[#131a2b] border border-[#1c2540] p-6">
+            <div className="text-[#94a3b8] text-sm uppercase tracking-wide mb-2">Total Bookings</div>
+            <div className="text-4xl font-bold text-[#5eead4]">{bookings.length}</div>
           </div>
-          <div className="bg-[#18181b] border border-[#27272a] p-6">
-            <div className="text-[#a1a1aa] text-sm uppercase tracking-wide mb-2">Total Revenue</div>
+          <div className="bg-[#131a2b] border border-[#1c2540] p-6">
+            <div className="text-[#94a3b8] text-sm uppercase tracking-wide mb-2">Total Revenue</div>
             <div className="text-4xl font-bold text-[#34c759]">₹{calculateRevenue()}</div>
           </div>
         </div>
 
         {/* Create Event Form */}
         {showCreateForm && (
-          <div className="bg-[#18181b] border border-[#27272a] p-8 mb-12" data-testid="create-event-form">
-            <h2 className="text-2xl font-bold text-[#fafafa] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <div className="bg-[#131a2b] border border-[#1c2540] p-8 mb-12" data-testid="create-event-form">
+            <h2 className="text-2xl font-bold text-[#e6f4f1] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
               Create New Event
             </h2>
             <form onSubmit={handleCreateEvent} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Title</label>
+                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">Title</label>
                   <input
                     type="text"
                     name="title"
                     value={formData.title}
                     onChange={handleInputChange}
                     data-testid="event-title-input"
-                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Venue</label>
+                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">Venue</label>
                   <input
                     type="text"
                     name="venue"
                     value={formData.venue}
                     onChange={handleInputChange}
                     data-testid="event-venue-input"
-                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Description</label>
+                <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">Description</label>
                 <textarea
                   name="description"
                   value={formData.description}
                   onChange={handleInputChange}
                   data-testid="event-description-input"
-                  className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                  className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                   rows={3}
                   required
                 />
@@ -223,26 +223,26 @@ const AdminPanel = () => {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Date</label>
+                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">Date</label>
                   <input
                     type="date"
                     name="date"
                     value={formData.date}
                     onChange={handleInputChange}
                     data-testid="event-date-input"
-                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Time</label>
+                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">Time</label>
                   <input
                     type="time"
                     name="time"
                     value={formData.time}
                     onChange={handleInputChange}
                     data-testid="event-time-input"
-                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                     required
                   />
                 </div>
@@ -250,27 +250,27 @@ const AdminPanel = () => {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Rows</label>
+                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">Rows</label>
                   <input
                     type="number"
                     name="rows"
                     value={formData.rows}
                     onChange={handleInputChange}
                     data-testid="event-rows-input"
-                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                     min="1"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Seats Per Row</label>
+                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">Seats Per Row</label>
                   <input
                     type="number"
                     name="seats_per_row"
                     value={formData.seats_per_row}
                     onChange={handleInputChange}
                     data-testid="event-seats-per-row-input"
-                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                     min="1"
                     required
                   />
@@ -278,7 +278,7 @@ const AdminPanel = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#fafafa] mb-4 uppercase tracking-wide">Ticket Types</label>
+                <label className="block text-sm font-medium text-[#e6f4f1] mb-4 uppercase tracking-wide">Ticket Types</label>
                 {formData.ticket_types.map((ticket, index) => (
                   <div key={index} className="grid md:grid-cols-5 gap-4 mb-4 items-end">
                     <input
@@ -286,7 +286,7 @@ const AdminPanel = () => {
                       placeholder="Name"
                       value={ticket.name}
                       onChange={(e) => handleTicketTypeChange(index, 'name', e.target.value)}
-                      className="bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                      className="bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                       required
                     />
                     <input
@@ -294,7 +294,7 @@ const AdminPanel = () => {
                       placeholder="Price"
                       value={ticket.price}
                       onChange={(e) => handleTicketTypeChange(index, 'price', e.target.value)}
-                      className="bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                      className="bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                       min="0"
                       required
                     />
@@ -303,7 +303,7 @@ const AdminPanel = () => {
                       placeholder="Available Count"
                       value={ticket.available_count}
                       onChange={(e) => handleTicketTypeChange(index, 'available_count', e.target.value)}
-                      className="bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                      className="bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
                       min="0"
                       required
                     />
@@ -311,12 +311,12 @@ const AdminPanel = () => {
                       type="color"
                       value={ticket.color}
                       onChange={(e) => handleTicketTypeChange(index, 'color', e.target.value)}
-                      className="bg-[#27272a] border border-[#27272a] h-12 px-2"
+                      className="bg-[#1c2540] border border-[#1c2540] h-12 px-2"
                     />
                     <button
                       type="button"
                       onClick={() => removeTicketType(index)}
-                      className="px-4 py-3 bg-[#ff3b30] text-[#fafafa] hover:bg-opacity-80 transition-colors duration-200"
+                      className="px-4 py-3 bg-[#ff3b30] text-[#e6f4f1] hover:bg-opacity-80 transition-colors duration-200"
                     >
                       <Trash size={20} weight="duotone" />
                     </button>
@@ -325,7 +325,7 @@ const AdminPanel = () => {
                 <button
                   type="button"
                   onClick={addTicketType}
-                  className="px-4 py-2 border border-[#e0ff00] text-[#e0ff00] hover:bg-[#e0ff00] hover:text-[#0a0a0a] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
+                  className="px-4 py-2 border border-[#3b82f6] text-[#3b82f6] hover:bg-[#3b82f6] hover:text-[#0a0e1a] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
                 >
                   + Add Ticket Type
                 </button>
@@ -335,14 +335,14 @@ const AdminPanel = () => {
                 <button
                   type="submit"
                   data-testid="submit-event-button"
-                  className="px-8 py-3 btn-volt uppercase text-sm tracking-wide font-bold"
+                  className="px-8 py-3 btn-primary uppercase text-sm tracking-wide font-bold"
                 >
                   Create Event
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowCreateForm(false)}
-                  className="px-8 py-3 border border-[#27272a] text-[#fafafa] hover:border-[#a1a1aa] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
+                  className="px-8 py-3 border border-[#1c2540] text-[#e6f4f1] hover:border-[#94a3b8] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
                 >
                   Cancel
                 </button>
@@ -353,36 +353,36 @@ const AdminPanel = () => {
 
         {/* Events List */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-[#fafafa] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <h2 className="text-2xl font-bold text-[#e6f4f1] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
             Events
           </h2>
           {loading ? (
             <div className="text-center py-12">
-              <div className="text-[#a1a1aa] text-lg">Loading...</div>
+              <div className="text-[#94a3b8] text-lg">Loading...</div>
             </div>
           ) : events.length === 0 ? (
-            <div className="text-center py-12 bg-[#18181b] border border-[#27272a] p-8">
-              <p className="text-[#a1a1aa] text-lg">No events created yet.</p>
+            <div className="text-center py-12 bg-[#131a2b] border border-[#1c2540] p-8">
+              <p className="text-[#94a3b8] text-lg">No events created yet.</p>
             </div>
           ) : (
             <div className="space-y-4" data-testid="events-list">
               {events.map((event) => (
                 <div
                   key={event.id}
-                  className="bg-[#18181b] border border-[#27272a] p-6 flex justify-between items-center"
+                  className="bg-[#131a2b] border border-[#1c2540] p-6 flex justify-between items-center"
                   data-testid={`event-item-${event.id}`}
                 >
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-[#fafafa] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                    <h3 className="text-xl font-bold text-[#e6f4f1] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
                       {event.title}
                     </h3>
-                    <div className="flex flex-wrap gap-4 text-sm text-[#a1a1aa]">
+                    <div className="flex flex-wrap gap-4 text-sm text-[#94a3b8]">
                       <div className="flex items-center gap-2">
-                        <CalendarBlank size={16} weight="duotone" className="text-[#00f0ff]" />
+                        <CalendarBlank size={16} weight="duotone" className="text-[#5eead4]" />
                         <span>{event.date} at {event.time}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin size={16} weight="duotone" className="text-[#00f0ff]" />
+                        <MapPin size={16} weight="duotone" className="text-[#5eead4]" />
                         <span>{event.venue}</span>
                       </div>
                     </div>
@@ -390,7 +390,7 @@ const AdminPanel = () => {
                   <button
                     onClick={() => handleDeleteEvent(event.id)}
                     data-testid={`delete-event-${event.id}`}
-                    className="px-4 py-2 text-[#ff3b30] hover:bg-[#27272a] transition-colors duration-200 flex items-center gap-2"
+                    className="px-4 py-2 text-[#ff3b30] hover:bg-[#1c2540] transition-colors duration-200 flex items-center gap-2"
                   >
                     <Trash size={20} weight="duotone" />
                   </button>
@@ -402,27 +402,27 @@ const AdminPanel = () => {
 
         {/* Bookings List */}
         <div>
-          <h2 className="text-2xl font-bold text-[#fafafa] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <h2 className="text-2xl font-bold text-[#e6f4f1] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
             All Bookings
           </h2>
           {bookings.length === 0 ? (
-            <div className="text-center py-12 bg-[#18181b] border border-[#27272a] p-8">
-              <p className="text-[#a1a1aa] text-lg">No bookings yet.</p>
+            <div className="text-center py-12 bg-[#131a2b] border border-[#1c2540] p-8">
+              <p className="text-[#94a3b8] text-lg">No bookings yet.</p>
             </div>
           ) : (
             <div className="space-y-4" data-testid="bookings-list">
               {bookings.map((booking) => (
                 <div
                   key={booking.id}
-                  className="bg-[#18181b] border border-[#27272a] p-6"
+                  className="bg-[#131a2b] border border-[#1c2540] p-6"
                   data-testid={`booking-item-${booking.id}`}
                 >
                   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-[#fafafa] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                      <h3 className="text-lg font-bold text-[#e6f4f1] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
                         {booking.event_title}
                       </h3>
-                      <div className="space-y-1 text-sm text-[#a1a1aa]">
+                      <div className="space-y-1 text-sm text-[#94a3b8]">
                         <div>
                           Customer: {booking.user_id ? 'Registered User' : `${booking.guest_name} (${booking.guest_email})`}
                         </div>
@@ -432,7 +432,7 @@ const AdminPanel = () => {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-bold text-[#e0ff00]">₹{booking.total_amount}</div>
+                      <div className="text-2xl font-bold text-[#3b82f6]">₹{booking.total_amount}</div>
                     </div>
                   </div>
                 </div>
