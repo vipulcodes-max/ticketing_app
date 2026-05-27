@@ -454,6 +454,48 @@ async def get_all_bookings(admin: dict = Depends(get_admin_user)):
         booking["created_at"] = booking["created_at"].isoformat() if isinstance(booking["created_at"], datetime) else booking["created_at"]
     return bookings
 
+# VOLUNTEER ENDPOINTS
+class VolunteerInput(BaseModel):
+    event_id: str
+    name: str
+    email: EmailStr
+    phone: str
+    motivation: str
+    availability: str
+    skills: str
+
+@api_router.post("/volunteers")
+async def submit_volunteer(volunteer: VolunteerInput):
+    event = await db.events.find_one({"_id": ObjectId(volunteer.event_id)})
+    if not event:
+        raise HTTPException(status_code=404, detail="Event not found")
+    doc = volunteer.model_dump()
+    doc["event_title"] = event["title"]
+    doc["status"] = "pending"
+    doc["created_at"] = datetime.now(timezone.utc)
+    result = await db.volunteers.insert_one(doc)
+    return {"id": str(result.inserted_id), "message": "Volunteer application received"}
+
+@api_router.get("/admin/volunteers")
+async def get_all_volunteers(admin: dict = Depends(get_admin_user)):
+    volunteers = await db.volunteers.find({}).sort("created_at", -1).to_list(500)
+    for v in volunteers:
+        v["id"] = str(v.pop("_id"))
+        v["created_at"] = v["created_at"].isoformat() if isinstance(v["created_at"], datetime) else v["created_at"]
+    return volunteers
+
+# BOOKING DETAIL ENDPOINT (for confirmation page)
+@api_router.get("/bookings/{booking_id}")
+async def get_booking_detail(booking_id: str):
+    booking = await db.bookings.find_one({"_id": ObjectId(booking_id)})
+    if not booking:
+        raise HTTPException(status_code=404, detail="Booking not found")
+    booking["id"] = str(booking.pop("_id"))
+    booking["created_at"] = booking["created_at"].isoformat() if isinstance(booking["created_at"], datetime) else booking["created_at"]
+    if booking.get("payment_completed_at") and isinstance(booking["payment_completed_at"], datetime):
+        booking["payment_completed_at"] = booking["payment_completed_at"].isoformat()
+    return booking
+
 # Admin seeding
 async def seed_admin():
     admin_email = os.environ.get("ADMIN_EMAIL", "admin@ticketplatform.com")

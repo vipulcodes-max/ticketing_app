@@ -35,7 +35,7 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2" data-testid="home-logo">
             <Ticket size={32} weight="duotone" className="text-[#2DE0B0]" />
-            <span className="text-2xl font-bold text-[#ffffff] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+            <span className="text-2xl font-bold text-[#ffffff] uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
               Ekklesia
             </span>
           </Link>
@@ -103,7 +103,7 @@ const Home = () => {
             <p className="text-base lg:text-lg text-white/90 mb-6 font-medium" data-testid="hero-tagline">
               Event ticketing, <span className="text-[#2DE0B0] font-bold">reimagined</span>
             </p>
-            <h1 className="text-5xl lg:text-7xl font-black text-[#ffffff] mb-8 tracking-tight leading-[1.05] text-shadow-soft" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="hero-title">
+            <h1 className="text-5xl lg:text-7xl font-black text-[#ffffff] mb-8 tracking-tight leading-[1.05] text-shadow-soft" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }} data-testid="hero-title">
               Less of the wait,
               <br />
               <span className="text-[#2DE0B0]">more of the show.</span>
@@ -128,7 +128,7 @@ const Home = () => {
         <div className="mb-10 flex items-end justify-between flex-wrap gap-4">
           <div>
             <p className="text-sm uppercase tracking-widest text-[#2DE0B0] font-bold mb-2">What's on</p>
-            <h2 className="text-4xl lg:text-5xl font-black text-[#ffffff] tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="events-section-title">
+            <h2 className="text-4xl lg:text-5xl font-black text-[#ffffff] tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }} data-testid="events-section-title">
               Upcoming Events
             </h2>
           </div>
@@ -165,7 +165,7 @@ const Home = () => {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-[#ffffff] mb-3 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                  <h3 className="text-xl font-bold text-[#ffffff] mb-3 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
                     {event.title}
                   </h3>
                   <div className="space-y-2 text-sm text-white/80">

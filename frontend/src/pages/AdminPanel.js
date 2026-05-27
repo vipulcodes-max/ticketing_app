@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth, formatApiErrorDetail } from '../contexts/AuthContext';
-import { ArrowLeft, Plus, CalendarBlank, MapPin, Ticket, Trash, CurrencyInr } from '@phosphor-icons/react';
+import { ArrowLeft, Plus, CalendarBlank, MapPin, Ticket, Trash, CurrencyInr, HandHeart } from '@phosphor-icons/react';
 import { toast } from 'sonner';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -10,6 +10,7 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const AdminPanel = () => {
   const [events, setEvents] = useState([]);
   const [bookings, setBookings] = useState([]);
+  const [volunteers, setVolunteers] = useState([]);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -154,30 +155,34 @@ const AdminPanel = () => {
       </header>
 
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl lg:text-5xl font-bold text-[#ffffff] mb-8 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+        <h1 className="text-4xl lg:text-5xl font-bold text-[#ffffff] mb-8 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
           Admin Panel
         </h1>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12" data-testid="admin-stats">
-          <div className="bg-white/10 border border-white/20 p-6">
-            <div className="text-white/80 text-sm uppercase tracking-wide mb-2">Total Events</div>
-            <div className="text-4xl font-bold text-[#2DE0B0]">{events.length}</div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12" data-testid="admin-stats">
+          <div className="glass-panel p-6">
+            <div className="text-white/80 text-sm uppercase tracking-wide mb-2">Events</div>
+            <div className="text-4xl font-black text-[#2DE0B0]">{events.length}</div>
           </div>
-          <div className="bg-white/10 border border-white/20 p-6">
-            <div className="text-white/80 text-sm uppercase tracking-wide mb-2">Total Bookings</div>
-            <div className="text-4xl font-bold text-[#2DE0B0]">{bookings.length}</div>
+          <div className="glass-panel p-6">
+            <div className="text-white/80 text-sm uppercase tracking-wide mb-2">Bookings</div>
+            <div className="text-4xl font-black text-[#2DE0B0]">{bookings.length}</div>
           </div>
-          <div className="bg-white/10 border border-white/20 p-6">
-            <div className="text-white/80 text-sm uppercase tracking-wide mb-2">Total Revenue</div>
-            <div className="text-4xl font-bold text-[#2DE0B0]">₹{calculateRevenue()}</div>
+          <div className="glass-panel p-6">
+            <div className="text-white/80 text-sm uppercase tracking-wide mb-2">Revenue</div>
+            <div className="text-4xl font-black text-[#2DE0B0]">₹{calculateRevenue()}</div>
+          </div>
+          <div className="glass-panel p-6">
+            <div className="text-white/80 text-sm uppercase tracking-wide mb-2">Volunteers</div>
+            <div className="text-4xl font-black text-[#2DE0B0]">{volunteers.length}</div>
           </div>
         </div>
 
         {/* Create Event Form */}
         {showCreateForm && (
           <div className="bg-white/10 border border-white/20 p-8 mb-12" data-testid="create-event-form">
-            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
               Create New Event
             </h2>
             <form onSubmit={handleCreateEvent} className="space-y-6">
@@ -353,7 +358,7 @@ const AdminPanel = () => {
 
         {/* Events List */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
             Events
           </h2>
           {loading ? (
@@ -373,7 +378,7 @@ const AdminPanel = () => {
                   data-testid={`event-item-${event.id}`}
                 >
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-[#ffffff] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                    <h3 className="text-xl font-bold text-[#ffffff] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
                       {event.title}
                     </h3>
                     <div className="flex flex-wrap gap-4 text-sm text-white/80">
@@ -402,7 +407,7 @@ const AdminPanel = () => {
 
         {/* Bookings List */}
         <div>
-          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
             All Bookings
           </h2>
           {bookings.length === 0 ? (
@@ -419,7 +424,7 @@ const AdminPanel = () => {
                 >
                   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-[#ffffff] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                      <h3 className="text-lg font-bold text-[#ffffff] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
                         {booking.event_title}
                       </h3>
                       <div className="space-y-1 text-sm text-white/80">
@@ -434,6 +439,51 @@ const AdminPanel = () => {
                     <div className="text-right">
                       <div className="text-2xl font-bold text-[#2DE0B0]">₹{booking.total_amount}</div>
                     </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Volunteers List */}
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight flex items-center gap-3" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
+            <HandHeart size={28} weight="duotone" className="text-[#2DE0B0]" />
+            Volunteer Applications
+          </h2>
+          {volunteers.length === 0 ? (
+            <div className="text-center py-12 glass-panel p-8">
+              <p className="text-white/80 text-lg">No volunteer applications yet.</p>
+            </div>
+          ) : (
+            <div className="space-y-4" data-testid="volunteers-list">
+              {volunteers.map((v) => (
+                <div
+                  key={v.id}
+                  className="glass-panel p-6"
+                  data-testid={`volunteer-item-${v.id}`}
+                >
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-4">
+                    <div>
+                      <h3 className="text-xl font-black text-white mb-1 tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
+                        {v.name}
+                      </h3>
+                      <p className="text-sm text-[#2DE0B0] font-medium">{v.event_title}</p>
+                    </div>
+                    <div className="text-sm text-white/70 font-mono">
+                      {new Date(v.created_at).toLocaleDateString()}
+                    </div>
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-3 text-sm text-white/85 mb-3">
+                    <div><span className="text-white/60 uppercase text-xs tracking-wide">Email:</span> {v.email}</div>
+                    <div><span className="text-white/60 uppercase text-xs tracking-wide">Phone:</span> {v.phone}</div>
+                    <div className="sm:col-span-2"><span className="text-white/60 uppercase text-xs tracking-wide">Availability:</span> {v.availability}</div>
+                    <div className="sm:col-span-2"><span className="text-white/60 uppercase text-xs tracking-wide">Skills:</span> {v.skills}</div>
+                  </div>
+                  <div className="text-sm text-white/85 border-t border-white/15 pt-3">
+                    <span className="text-white/60 uppercase text-xs tracking-wide block mb-1">Motivation</span>
+                    <p className="leading-relaxed">{v.motivation}</p>
                   </div>
                 </div>
               ))}

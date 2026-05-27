@@ -52,7 +52,7 @@ const MyBookings = () => {
       </header>
 
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl lg:text-5xl font-bold text-[#ffffff] mb-8 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+        <h1 className="text-4xl lg:text-5xl font-bold text-[#ffffff] mb-8 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
           My Bookings
         </h1>
 
@@ -78,7 +78,7 @@ const MyBookings = () => {
               >
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
                   <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-[#ffffff] mb-3 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                    <h3 className="text-2xl font-bold text-[#ffffff] mb-3 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
                       {booking.event_title}
                     </h3>
                     <div className="space-y-2">

@@ -31,7 +31,7 @@ const Register = () => {
     <div className="min-h-screen flex items-center justify-center bg-[#0E6FFF] p-4">
       <div className="absolute inset-0 bg-texture" />
       <div className="w-full max-w-md bg-white/10 border border-white/20 p-8 relative z-10" data-testid="register-form">
-        <h1 className="text-4xl font-bold mb-2 text-[#ffffff] uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+        <h1 className="text-4xl font-bold mb-2 text-[#ffffff] uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
           Create Account
         </h1>
         <p className="text-white/80 mb-8">Join us to book amazing events</p>

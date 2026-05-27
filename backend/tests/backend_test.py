@@ -148,6 +148,106 @@ class TestBookings:
         assert r.status_code == 200
         assert isinstance(r.json(), list)
 
+# ===== Booking detail (confirmation page) tests =====
+created_booking_id = {"id": None}
+
+
+class TestBookingDetail:
+    def test_create_booking_and_get_detail(self):
+        # Create a guest booking to get a booking_id
+        eid = created_event_id["id"]
+        ev = requests.get(f"{API}/events/{eid}").json()
+        seat = next(s for s in ev["seats"] if s["status"] == "available")
+        payload = {
+            "event_id": eid,
+            "seats": [{"row": seat["row"], "number": seat["number"], "type": seat["type"]}],
+            "ticket_type": seat["type"],
+            "guest_name": "Detail Tester",
+            "guest_email": "detail@example.com",
+        }
+        r = requests.post(f"{API}/bookings/create", json=payload)
+        assert r.status_code == 200, r.text
+        created_booking_id["id"] = r.json()["booking_id"]
+
+        # Get booking detail (no auth required for confirmation page)
+        r = requests.get(f"{API}/bookings/{created_booking_id['id']}")
+        assert r.status_code == 200, f"Get booking detail failed: {r.text}"
+        data = r.json()
+        assert data["id"] == created_booking_id["id"]
+        assert "_id" not in data, "MongoDB _id leaked in booking detail response"
+        assert data["event_id"] == eid
+        assert data["event_title"] == ev["title"]
+        assert data["guest_name"] == "Detail Tester"
+        assert data["payment_status"] == "pending"
+        assert "seats" in data and isinstance(data["seats"], list)
+        assert data["total_amount"] > 0
+
+    def test_get_booking_detail_invalid_id(self):
+        # Valid ObjectId format but non-existent
+        r = requests.get(f"{API}/bookings/000000000000000000000000")
+        assert r.status_code == 404
+
+    def test_seats_marked_reserved_after_booking(self):
+        # After bookings created above, those seats should be 'reserved'
+        eid = created_event_id["id"]
+        ev = requests.get(f"{API}/events/{eid}").json()
+        reserved = [s for s in ev["seats"] if s["status"] == "reserved"]
+        assert len(reserved) >= 1, "No seats marked reserved after booking creation"
+
+
+# ===== Volunteer tests =====
+class TestVolunteers:
+    def test_submit_volunteer_no_auth(self):
+        eid = created_event_id["id"]
+        payload = {
+            "event_id": eid,
+            "name": "TEST Volunteer",
+            "email": "vol@example.com",
+            "phone": "+919999999999",
+            "motivation": "I want to help",
+            "availability": "Weekends",
+            "skills": "Event management",
+        }
+        r = requests.post(f"{API}/volunteers", json=payload)
+        assert r.status_code == 200, f"Volunteer submit failed: {r.status_code} {r.text}"
+        data = r.json()
+        assert "id" in data
+        assert isinstance(data["id"], str)
+
+    def test_submit_volunteer_invalid_event(self):
+        payload = {
+            "event_id": "000000000000000000000000",
+            "name": "TEST Volunteer",
+            "email": "vol2@example.com",
+            "phone": "+919999999999",
+            "motivation": "Help",
+            "availability": "Weekends",
+            "skills": "Skills",
+        }
+        r = requests.post(f"{API}/volunteers", json=payload)
+        assert r.status_code == 404
+
+    def test_admin_list_volunteers(self, admin_session):
+        r = admin_session.get(f"{API}/admin/volunteers")
+        assert r.status_code == 200, r.text
+        data = r.json()
+        assert isinstance(data, list)
+        assert len(data) >= 1
+        v = data[0]
+        assert "_id" not in v, "MongoDB _id leaked in volunteer response"
+        assert "id" in v and "name" in v and "email" in v and "event_id" in v
+        assert "event_title" in v
+        assert "status" in v
+
+    def test_admin_volunteers_requires_admin(self, user_session):
+        r = user_session.get(f"{API}/admin/volunteers")
+        assert r.status_code == 403
+
+    def test_admin_volunteers_requires_auth(self):
+        r = requests.get(f"{API}/admin/volunteers")
+        assert r.status_code == 401
+
+
 
 def _event_payload():
     return {

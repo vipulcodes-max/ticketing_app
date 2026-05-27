@@ -9,6 +9,8 @@ import Register from './pages/Register';
 import EventDetail from './pages/EventDetail';
 import MyBookings from './pages/MyBookings';
 import AdminPanel from './pages/AdminPanel';
+import BookingConfirmation from './pages/BookingConfirmation';
+import VolunteerForm from './pages/VolunteerForm';
 import '@/App.css';
 
 function App() {
@@ -20,9 +22,9 @@ function App() {
             position="top-right"
             toastOptions={{
               style: {
-                background: '#18181b',
-                color: '#fafafa',
-                border: '1px solid #27272a',
+                background: '#003fa3',
+                color: '#ffffff',
+                border: '1px solid #2DE0B0',
               },
               className: 'font-sans',
             }}
@@ -32,6 +34,8 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/event/:eventId" element={<EventDetail />} />
+            <Route path="/event/:eventId/volunteer" element={<VolunteerForm />} />
+            <Route path="/booking/:bookingId" element={<BookingConfirmation />} />
             <Route
               path="/my-bookings"
               element={

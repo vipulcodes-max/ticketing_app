@@ -127,11 +127,7 @@ const EventDetail = () => {
               booking_id: data.booking_id,
             });
             toast.success('Payment successful! Booking confirmed.');
-            if (user) {
-              navigate('/my-bookings');
-            } else {
-              navigate('/');
-            }
+            navigate(`/booking/${data.booking_id}`);
           } catch (error) {
             toast.error('Payment verification failed');
           }
@@ -203,7 +199,7 @@ const EventDetail = () => {
               alt={event.title}
               className="w-full aspect-video object-cover border border-white/20 mb-6"
             />
-            <h1 className="text-4xl lg:text-5xl font-bold text-[#ffffff] mb-4 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="event-title">
+            <h1 className="text-4xl lg:text-5xl font-bold text-[#ffffff] mb-4 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }} data-testid="event-title">
               {event.title}
             </h1>
             <p className="text-white/80 leading-relaxed mb-6">{event.description}</p>
@@ -217,11 +213,29 @@ const EventDetail = () => {
                 <span>{event.venue}</span>
               </div>
             </div>
+
+            {/* Volunteer CTA */}
+            <div className="mt-8 glass-panel p-6">
+              <p className="text-sm uppercase tracking-widest text-[#2DE0B0] font-bold mb-2">Want to help?</p>
+              <h3 className="text-2xl font-black text-white mb-3 tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
+                Volunteer at this event
+              </h3>
+              <p className="text-white/80 text-sm mb-4">
+                Join the crew behind the scenes. Free entry + crew tee + the best view in the house.
+              </p>
+              <button
+                onClick={() => navigate(`/event/${eventId}/volunteer`)}
+                data-testid="volunteer-cta-button"
+                className="btn-ghost px-6 py-3 uppercase text-sm tracking-wide"
+              >
+                Apply to Volunteer
+              </button>
+            </div>
           </div>
 
           {/* Ticket Type Selection */}
           <div className="bg-white/10 border border-white/20 p-6">
-            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
               Select Ticket Type
             </h2>
             <div className="space-y-3" data-testid="ticket-type-selector">
@@ -251,7 +265,7 @@ const EventDetail = () => {
 
         {/* Seat Map */}
         <div className="bg-white/10 border border-white/20 p-8 mb-8">
-          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
             Select Your Seats
           </h2>
 
@@ -306,7 +320,7 @@ const EventDetail = () => {
         {/* Checkout Section */}
         {selectedSeats.length > 0 && (
           <div className="bg-white/10 border border-white/20 p-8" data-testid="checkout-section">
-            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Bricolage Grotesque, sans-serif' }}>
               Checkout
             </h2>
 
