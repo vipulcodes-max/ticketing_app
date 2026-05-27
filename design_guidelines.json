@@ -1,0 +1,84 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "color_palette": {
+    "background": "#0a0a0a",
+    "surface": "#18181b",
+    "surface_high": "#27272a",
+    "border": "#27272a",
+    "text_primary": "#fafafa",
+    "text_secondary": "#a1a1aa",
+    "accent_primary": "#e0ff00",
+    "accent_primary_hover": "#cce600",
+    "accent_secondary": "#00f0ff",
+    "error": "#ff3b30",
+    "success": "#34c759",
+    "seat_states": {
+      "available": "#27272a",
+      "selected": "#e0ff00",
+      "occupied": "#18181b",
+      "vip": "#00f0ff"
+    }
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk",
+    "body_font": "Satoshi",
+    "mono_font": "JetBrains Mono",
+    "rules": {
+      "headings": "Use tracking-tight, uppercase for labels. Never use Inter for headings.",
+      "body": "Use leading-relaxed. Max body size text-base.",
+      "hierarchy": "H1 max text-5xl/6xl, H2 max text-4xl. Do not exceed these values."
+    }
+  },
+  "layout_and_spacing": {
+    "general": "Generous spacing philosophy (p-6, p-8, p-12).",
+    "grid": "Use Mode A 'Tetris' grid for event listings. Use Mode B 'Control Room' for Admin Panel and Seat Selection UI.",
+    "border_radius": "Use sharp edges (rounded-none) or very subtle roundness (max rounded-sm) to keep the Swiss Brutalist technical feel."
+  },
+  "components": {
+    "buttons": "Sharp edges, solid primary color for primary CTA. High contrast (black text on Volt Yellow). Hover: slight lift, tighter shadow.",
+    "cards": "Flat background, 1px subtle border (border-zinc-800), no shadow. On hover, border changes to accent_secondary.",
+    "inputs": "Shadcn based, fully customized. Flat dark backgrounds, 1px border. Focus ring in Volt Yellow.",
+    "seat_map": "Deep dark background, subtle grids. Available seats: surface_high. Selected: Volt Yellow. Occupied: surface (low opacity). VIP/Premium: Neon Cyan."
+  },
+  "motion_and_interactions": {
+    "hover": "Hover states must explicitly set text and bg. Micro-interactions on seat selection.",
+    "transitions": "Use specific properties (e.g., transition: transform 0.2s ease, background-color 0.2s ease). Do not use transition: all."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "Duotone or bold weight for high legibility."
+  },
+  "media": {
+    "hero_banner": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/29eccab8-46a1-4652-a1fc-9f1b6e3e2363/images/57d81cb5d2a67c8120f94735d1cced0c4efce2f9f5a9786b7ce10d092641686d.png",
+      "description": "Electrifying live concert crowd at night. Use as background for event listing or hero section with a bg-black/50 overlay."
+    },
+    "dark_texture": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/29eccab8-46a1-4652-a1fc-9f1b6e3e2363/images/b350a5b415dc87298a71df713ca576fc552c136b069f26f5b05ec879d6e9f137.png",
+      "description": "High resolution dark minimalist texture. Use as main app background pattern (with low opacity or blend mode) for premium feel."
+    },
+    "event_image_1": {
+      "url": "https://images.unsplash.com/photo-1665035212282-3e117d618b36?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwxfHxjb25jZXJ0JTIwY3Jvd2R8ZW58MHx8fHwxNzc5ODU5MjI3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Crowd in front of stage with lights. Use for event listing card."
+    },
+    "event_image_2": {
+      "url": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxjb25jZXJ0JTIwY3Jvd2R8ZW58MHx8fHwxNzc5ODU5MjI3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Concert photos. Use for event listing card."
+    }
+  },
+  "testing": {
+    "requirements": "All interactive elements must have data-testid attributes (kebab-case, role-based)."
+  },
+  "instructions_to_main_agent": [
+    "Build the event ticket purchasing app using a dark mode Swiss Brutalist design.",
+    "Use Volt Yellow (#e0ff00) for primary CTAs like 'Book Tickets' or 'Pay via UPI'. Text on Volt Yellow MUST be black for contrast.",
+    "For the Seat Selection Map, use a 'Control Room' grid layout. Make it dense and legible. Map out VIP vs Regular vs Economy with distinct colors/borders.",
+    "Use the dark texture image as a subtle background layer (`bg-[url(...)] bg-repeat opacity-20`).",
+    "For Razorpay UPI payment, don't use placeholder logos. Use a standardized text block or generic Payment Icon from Phosphor Icons.",
+    "Implement Shadcn UI for forms, tabs, dialogs, but customize them by removing borders radius (rounded-none) and making them look sharp and technical.",
+    "Remember to include data-testid for all interactables.",
+    "All forms and inputs must use Shadcn customized to have flat dark backgrounds, sharp corners.",
+    "For the admin panel, use dense grids and high contrast."
+  ]
+}
