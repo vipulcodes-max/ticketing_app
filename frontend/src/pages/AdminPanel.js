@@ -41,12 +41,14 @@ const AdminPanel = () => {
 
   const fetchData = async () => {
     try {
-      const [eventsRes, bookingsRes] = await Promise.all([
+      const [eventsRes, bookingsRes, volunteersRes] = await Promise.all([
         axios.get(`${API}/events`),
         axios.get(`${API}/admin/bookings`, { withCredentials: true }),
+        axios.get(`${API}/admin/volunteers`, { withCredentials: true }),
       ]);
       setEvents(eventsRes.data);
       setBookings(bookingsRes.data);
+      setVolunteers(volunteersRes.data);
     } catch (error) {
       console.error('Error fetching data:', error);
       toast.error('Failed to load data');

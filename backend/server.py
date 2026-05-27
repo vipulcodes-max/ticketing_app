@@ -487,7 +487,12 @@ async def get_all_volunteers(admin: dict = Depends(get_admin_user)):
 # BOOKING DETAIL ENDPOINT (for confirmation page)
 @api_router.get("/bookings/{booking_id}")
 async def get_booking_detail(booking_id: str):
-    booking = await db.bookings.find_one({"_id": ObjectId(booking_id)})
+    from bson.errors import InvalidId
+    try:
+        oid = ObjectId(booking_id)
+    except InvalidId:
+        raise HTTPException(status_code=400, detail="Invalid booking ID")
+    booking = await db.bookings.find_one({"_id": oid})
     if not booking:
         raise HTTPException(status_code=404, detail="Booking not found")
     booking["id"] = str(booking.pop("_id"))
