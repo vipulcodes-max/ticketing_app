@@ -15,6 +15,7 @@ from datetime import datetime, timezone, timedelta
 from bson import ObjectId
 import bcrypt
 import jwt
+import json
 import razorpay
 import secrets
 import hmac
@@ -397,6 +398,47 @@ async def create_booking(booking: BookingInput, request: Request):
         "currency": "INR"
     }
 
+async def _mark_booking_paid(booking_id_str: str, razorpay_payment_id: str) -> dict:
+    """Idempotently mark a booking as paid + transition its seats to 'booked'.
+    Safe to call from /verify (client) and /webhook (server). Returns the booking dict."""
+    from bson.errors import InvalidId
+    try:
+        oid = ObjectId(booking_id_str)
+    except InvalidId:
+        raise HTTPException(status_code=400, detail="Invalid booking ID")
+
+    booking = await db.bookings.find_one({"_id": oid})
+    if not booking:
+        raise HTTPException(status_code=404, detail="Booking not found")
+
+    # Idempotency: if already completed, do nothing
+    if booking.get("payment_status") == "completed":
+        return booking
+
+    await db.bookings.update_one(
+        {"_id": oid},
+        {"$set": {
+            "payment_status": "completed",
+            "razorpay_payment_id": razorpay_payment_id,
+            "payment_completed_at": datetime.now(timezone.utc)
+        }}
+    )
+
+    # Mark seats as booked
+    seat_identifiers = {f"{s['row']}{s['number']}" for s in booking["seats"]}
+    event = await db.events.find_one({"_id": ObjectId(booking["event_id"])})
+    if event:
+        updated_seats = event["seats"]
+        for seat in updated_seats:
+            if f"{seat['row']}{seat['number']}" in seat_identifiers:
+                seat["status"] = "booked"
+        await db.events.update_one(
+            {"_id": ObjectId(booking["event_id"])},
+            {"$set": {"seats": updated_seats}}
+        )
+    return booking
+
+
 @api_router.post("/bookings/verify")
 async def verify_payment(verify: PaymentVerifyInput):
     # Verify signature
@@ -405,38 +447,62 @@ async def verify_payment(verify: PaymentVerifyInput):
         f"{verify.razorpay_order_id}|{verify.razorpay_payment_id}".encode(),
         hashlib.sha256
     ).hexdigest()
-    
+
     if generated_signature != verify.razorpay_signature:
         raise HTTPException(status_code=400, detail="Invalid payment signature")
-    
-    # Update booking
-    booking = await db.bookings.find_one({"_id": ObjectId(verify.booking_id)})
-    if not booking:
-        raise HTTPException(status_code=404, detail="Booking not found")
-    
-    await db.bookings.update_one(
-        {"_id": ObjectId(verify.booking_id)},
-        {"$set": {
-            "payment_status": "completed",
-            "razorpay_payment_id": verify.razorpay_payment_id,
-            "payment_completed_at": datetime.now(timezone.utc)
-        }}
-    )
-    
-    # Mark seats as booked
-    seat_identifiers = [f"{s['row']}{s['number']}" for s in booking["seats"]]
-    event = await db.events.find_one({"_id": ObjectId(booking["event_id"])})
-    updated_seats = event["seats"]
-    for seat in updated_seats:
-        if f"{seat['row']}{seat['number']}" in seat_identifiers:
-            seat["status"] = "booked"
-    
-    await db.events.update_one(
-        {"_id": ObjectId(booking["event_id"])},
-        {"$set": {"seats": updated_seats}}
-    )
-    
+
+    await _mark_booking_paid(verify.booking_id, verify.razorpay_payment_id)
     return {"message": "Payment verified successfully", "status": "completed"}
+
+
+@api_router.post("/razorpay/webhook")
+async def razorpay_webhook(request: Request):
+    """Razorpay server-to-server webhook. Configure in dashboard with the same
+    RAZORPAY_WEBHOOK_SECRET as env. Subscribe to at least 'payment.captured'."""
+    payload_bytes = await request.body()
+    signature = request.headers.get("X-Razorpay-Signature", "")
+
+    webhook_secret = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "")
+    if not webhook_secret:
+        logger.error("RAZORPAY_WEBHOOK_SECRET not configured")
+        raise HTTPException(status_code=500, detail="Webhook secret not configured")
+
+    expected = hmac.new(webhook_secret.encode(), payload_bytes, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, signature):
+        logger.warning("Razorpay webhook signature mismatch")
+        raise HTTPException(status_code=400, detail="Invalid signature")
+
+    try:
+        body = json.loads(payload_bytes)
+    except json.JSONDecodeError:
+        raise HTTPException(status_code=400, detail="Invalid JSON")
+
+    event_name = body.get("event", "")
+    payment_entity = body.get("payload", {}).get("payment", {}).get("entity", {})
+
+    # Persist raw event for audit
+    await db.razorpay_events.insert_one({
+        "event": event_name,
+        "payload": body,
+        "received_at": datetime.now(timezone.utc)
+    })
+
+    # Only payment.captured advances state
+    if event_name != "payment.captured":
+        return {"status": "ignored", "event": event_name}
+
+    razorpay_order_id = payment_entity.get("order_id")
+    razorpay_payment_id = payment_entity.get("id")
+    if not razorpay_order_id or not razorpay_payment_id:
+        raise HTTPException(status_code=400, detail="Missing order_id or payment id")
+
+    booking = await db.bookings.find_one({"razorpay_order_id": razorpay_order_id})
+    if not booking:
+        logger.warning(f"Webhook received for unknown order_id={razorpay_order_id}")
+        return {"status": "no_matching_booking"}
+
+    await _mark_booking_paid(str(booking["_id"]), razorpay_payment_id)
+    return {"status": "processed", "booking_id": str(booking["_id"])}
 
 @api_router.get("/bookings/my-bookings")
 async def get_my_bookings(user: dict = Depends(get_current_user)):
