@@ -116,7 +116,7 @@ const EventDetail = () => {
         amount: data.amount,
         currency: data.currency,
         order_id: data.razorpay_order_id,
-        name: 'QuickTix',
+        name: 'Ekklesia',
         description: event.title,
         handler: async (response) => {
           try {
@@ -141,7 +141,7 @@ const EventDetail = () => {
           email: user ? user.email : guestEmail,
         },
         theme: {
-          color: '#3b82f6',
+          color: '#2DE0B0',
         },
         modal: {
           ondismiss: () => {
@@ -162,31 +162,31 @@ const EventDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0e1a]">
-        <div className="text-[#e6f4f1] text-lg">Loading event...</div>
+      <div className="min-h-screen flex items-center justify-center bg-[#0E6FFF]">
+        <div className="text-[#ffffff] text-lg">Loading event...</div>
       </div>
     );
   }
 
   if (!event) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0e1a]">
-        <div className="text-[#e6f4f1] text-lg">Event not found</div>
+      <div className="min-h-screen flex items-center justify-center bg-[#0E6FFF]">
+        <div className="text-[#ffffff] text-lg">Event not found</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0e1a]" data-testid="event-detail-page">
+    <div className="min-h-screen bg-[#0E6FFF]" data-testid="event-detail-page">
       <div className="absolute inset-0 bg-texture" />
 
       {/* Header */}
-      <header className="relative z-10 border-b border-[#1c2540] bg-[#131a2b]">
+      <header className="relative z-10 border-b border-white/20 bg-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <button
             onClick={() => navigate('/')}
             data-testid="back-button"
-            className="flex items-center gap-2 text-[#e6f4f1] hover:text-[#3b82f6] transition-colors duration-200"
+            className="flex items-center gap-2 text-[#ffffff] hover:text-[#2DE0B0] transition-colors duration-200"
           >
             <ArrowLeft size={24} weight="duotone" />
             <span className="uppercase text-sm tracking-wide font-medium">Back to Events</span>
@@ -201,27 +201,27 @@ const EventDetail = () => {
             <img
               src={event.image_url}
               alt={event.title}
-              className="w-full aspect-video object-cover border border-[#1c2540] mb-6"
+              className="w-full aspect-video object-cover border border-white/20 mb-6"
             />
-            <h1 className="text-4xl lg:text-5xl font-bold text-[#e6f4f1] mb-4 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="event-title">
+            <h1 className="text-4xl lg:text-5xl font-bold text-[#ffffff] mb-4 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }} data-testid="event-title">
               {event.title}
             </h1>
-            <p className="text-[#94a3b8] leading-relaxed mb-6">{event.description}</p>
+            <p className="text-white/80 leading-relaxed mb-6">{event.description}</p>
             <div className="space-y-3">
-              <div className="flex items-center gap-3 text-[#e6f4f1]">
-                <CalendarBlank size={20} weight="duotone" className="text-[#5eead4]" />
+              <div className="flex items-center gap-3 text-[#ffffff]">
+                <CalendarBlank size={20} weight="duotone" className="text-[#2DE0B0]" />
                 <span>{event.date} at {event.time}</span>
               </div>
-              <div className="flex items-center gap-3 text-[#e6f4f1]">
-                <MapPin size={20} weight="duotone" className="text-[#5eead4]" />
+              <div className="flex items-center gap-3 text-[#ffffff]">
+                <MapPin size={20} weight="duotone" className="text-[#2DE0B0]" />
                 <span>{event.venue}</span>
               </div>
             </div>
           </div>
 
           {/* Ticket Type Selection */}
-          <div className="bg-[#131a2b] border border-[#1c2540] p-6">
-            <h2 className="text-2xl font-bold text-[#e6f4f1] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <div className="bg-white/10 border border-white/20 p-6">
+            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
               Select Ticket Type
             </h2>
             <div className="space-y-3" data-testid="ticket-type-selector">
@@ -232,16 +232,16 @@ const EventDetail = () => {
                   data-testid={`ticket-type-${ticket.name.toLowerCase()}`}
                   className={`w-full p-4 border text-left transition-colors duration-200 ${
                     selectedTicketType === ticket.name
-                      ? 'border-[#3b82f6] bg-[#3b82f6] bg-opacity-10'
-                      : 'border-[#1c2540] hover:border-[#5eead4]'
+                      ? 'border-[#2DE0B0] bg-[#2DE0B0] bg-opacity-10'
+                      : 'border-white/20 hover:border-[#2DE0B0]'
                   }`}
                 >
                   <div className="flex justify-between items-center">
                     <div>
-                      <div className="text-[#e6f4f1] font-bold uppercase tracking-wide">{ticket.name}</div>
-                      <div className="text-[#94a3b8] text-sm mt-1">{ticket.available_count} seats available</div>
+                      <div className="text-[#ffffff] font-bold uppercase tracking-wide">{ticket.name}</div>
+                      <div className="text-white/80 text-sm mt-1">{ticket.available_count} seats available</div>
                     </div>
-                    <div className="text-[#3b82f6] font-bold text-xl">₹{ticket.price}</div>
+                    <div className="text-[#2DE0B0] font-bold text-xl">₹{ticket.price}</div>
                   </div>
                 </button>
               ))}
@@ -250,15 +250,15 @@ const EventDetail = () => {
         </div>
 
         {/* Seat Map */}
-        <div className="bg-[#131a2b] border border-[#1c2540] p-8 mb-8">
-          <h2 className="text-2xl font-bold text-[#e6f4f1] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+        <div className="bg-white/10 border border-white/20 p-8 mb-8">
+          <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
             Select Your Seats
           </h2>
 
           {/* Screen Indicator */}
           <div className="mb-8">
-            <div className="h-2 bg-[#3b82f6] mx-auto mb-2" style={{ width: '60%' }} />
-            <p className="text-center text-[#94a3b8] text-sm uppercase tracking-wide">Screen</p>
+            <div className="h-2 bg-[#2DE0B0] mx-auto mb-2" style={{ width: '60%' }} />
+            <p className="text-center text-white/80 text-sm uppercase tracking-wide">Screen</p>
           </div>
 
           {/* Seat Grid */}
@@ -266,7 +266,7 @@ const EventDetail = () => {
             <div className="inline-block">
               {Array.from(new Set(event.seats.map((s) => s.row))).map((row) => (
                 <div key={row} className="flex items-center gap-2 mb-2">
-                  <div className="w-8 text-[#94a3b8] text-sm font-mono font-bold">{row}</div>
+                  <div className="w-8 text-white/80 text-sm font-mono font-bold">{row}</div>
                   {event.seats
                     .filter((s) => s.row === row)
                     .map((seat) => (
@@ -290,40 +290,40 @@ const EventDetail = () => {
           <div className="flex justify-center gap-6 mt-8 flex-wrap">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 seat-available" />
-              <span className="text-[#94a3b8] text-sm">Available</span>
+              <span className="text-white/80 text-sm">Available</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 seat-selected" />
-              <span className="text-[#94a3b8] text-sm">Selected</span>
+              <span className="text-white/80 text-sm">Selected</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 seat-booked" />
-              <span className="text-[#94a3b8] text-sm">Booked</span>
+              <span className="text-white/80 text-sm">Booked</span>
             </div>
           </div>
         </div>
 
         {/* Checkout Section */}
         {selectedSeats.length > 0 && (
-          <div className="bg-[#131a2b] border border-[#1c2540] p-8" data-testid="checkout-section">
-            <h2 className="text-2xl font-bold text-[#e6f4f1] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          <div className="bg-white/10 border border-white/20 p-8" data-testid="checkout-section">
+            <h2 className="text-2xl font-bold text-[#ffffff] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
               Checkout
             </h2>
 
             <div className="space-y-4 mb-6">
-              <div className="flex justify-between text-[#e6f4f1]">
+              <div className="flex justify-between text-[#ffffff]">
                 <span>Selected Seats:</span>
                 <span className="font-bold" data-testid="selected-seats-count">
                   {selectedSeats.map((s) => `${s.row}${s.number}`).join(', ')}
                 </span>
               </div>
-              <div className="flex justify-between text-[#e6f4f1]">
+              <div className="flex justify-between text-[#ffffff]">
                 <span>Ticket Type:</span>
                 <span className="font-bold">{selectedTicketType}</span>
               </div>
-              <div className="flex justify-between text-[#e6f4f1] text-xl">
+              <div className="flex justify-between text-[#ffffff] text-xl">
                 <span className="font-bold">Total:</span>
-                <span className="font-bold text-[#3b82f6]" data-testid="total-amount">
+                <span className="font-bold text-[#2DE0B0]" data-testid="total-amount">
                   ₹{calculateTotal()}
                 </span>
               </div>
@@ -332,7 +332,7 @@ const EventDetail = () => {
             {!user && (
               <div className="space-y-4 mb-6" data-testid="guest-checkout-form">
                 <div>
-                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">
+                  <label className="block text-sm font-medium text-[#ffffff] mb-2 uppercase tracking-wide">
                     Name
                   </label>
                   <input
@@ -340,12 +340,12 @@ const EventDetail = () => {
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     data-testid="guest-name-input"
-                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
+                    className="w-full bg-white/20 border border-white/20 text-[#ffffff] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#2DE0B0]"
                     placeholder="John Doe"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#e6f4f1] mb-2 uppercase tracking-wide">
+                  <label className="block text-sm font-medium text-[#ffffff] mb-2 uppercase tracking-wide">
                     Email
                   </label>
                   <input
@@ -353,7 +353,7 @@ const EventDetail = () => {
                     value={guestEmail}
                     onChange={(e) => setGuestEmail(e.target.value)}
                     data-testid="guest-email-input"
-                    className="w-full bg-[#1c2540] border border-[#1c2540] text-[#e6f4f1] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#3b82f6]"
+                    className="w-full bg-white/20 border border-white/20 text-[#ffffff] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#2DE0B0]"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -364,7 +364,7 @@ const EventDetail = () => {
               onClick={handlePayment}
               disabled={processing}
               data-testid="pay-now-button"
-              className="w-full btn-primary py-4 px-6 text-lg font-bold uppercase tracking-wide disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full btn-mint py-4 px-6 text-lg font-bold uppercase tracking-wide disabled:opacity-50 flex items-center justify-center gap-2"
             >
               <CurrencyInr size={24} weight="duotone" />
               {processing ? 'Processing...' : `Pay ₹${calculateTotal()} via UPI`}

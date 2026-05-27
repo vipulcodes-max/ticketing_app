@@ -1,84 +1,140 @@
 .App {
   min-height: 100vh;
-  background-color: #0a0e1a;
+  background-color: #0E6FFF;
 }
 
 .bg-texture {
-  background-image: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-                    radial-gradient(circle at 80% 80%, rgba(94, 234, 212, 0.06) 0%, transparent 50%);
+  background-image: radial-gradient(circle at 85% 50%, rgba(45, 224, 176, 0.3) 0%, transparent 45%),
+                    radial-gradient(circle at 15% 85%, rgba(45, 224, 176, 0.15) 0%, transparent 40%);
   pointer-events: none;
 }
 
 .seat-button {
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .seat-button:hover:not(:disabled) {
-  transform: scale(1.1);
+  transform: scale(1.12);
 }
 
 .seat-available {
-  background-color: #1c2540;
-  border: 1px solid #2a3658;
-  color: #e6f4f1;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
 }
 
 .seat-available:hover {
-  border-color: #5eead4;
+  border-color: #2DE0B0;
+  background-color: rgba(45, 224, 176, 0.2);
 }
 
 .seat-selected {
-  background-color: #3b82f6;
-  border: 1px solid #3b82f6;
-  color: #ffffff;
+  background-color: #2DE0B0;
+  border: 1px solid #2DE0B0;
+  color: #003fa3;
+  font-weight: 700;
 }
 
 .seat-booked {
-  background-color: #131a2b;
-  border: 1px solid #131a2b;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.2);
   opacity: 0.4;
   cursor: not-allowed;
-  color: #6b7388;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .seat-vip {
-  border: 2px solid #5eead4;
-}
-
-.btn-primary {
-  background-color: #3b82f6;
-  color: #ffffff;
-  font-weight: 700;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.btn-primary:hover {
-  background-color: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+  border: 2px solid #2DE0B0;
 }
 
 .btn-mint {
-  background-color: #5eead4;
-  color: #0a0e1a;
+  background-color: #2DE0B0;
+  color: #003fa3;
   font-weight: 700;
+  border-radius: 9999px;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-mint:hover {
-  background-color: #2dd4bf;
+  background-color: #22c79a;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(94, 234, 212, 0.4);
+  box-shadow: 0 10px 28px rgba(45, 224, 176, 0.5);
+}
+
+.btn-mint:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 9999px;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.input-clean {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  color: #003fa3;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-clean:focus {
+  outline: none;
+  border-color: #2DE0B0;
+  box-shadow: 0 0 0 4px rgba(45, 224, 176, 0.25);
+}
+
+.input-clean::placeholder {
+  color: rgba(0, 63, 163, 0.5);
 }
 
 .event-card {
-  background-color: #131a2b;
-  border: 1px solid #1f2a44;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .event-card:hover {
-  border-color: #5eead4;
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(94, 234, 212, 0.15);
+  border-color: #2DE0B0;
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(45, 224, 176, 0.25);
+}
+
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 28px;
+}
+
+.text-shadow-soft {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.mint-blob {
+  position: absolute;
+  background: #2DE0B0;
+  filter: blur(80px);
+  opacity: 0.45;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
 }
