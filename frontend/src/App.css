@@ -1,34 +1,64 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+.App {
+  min-height: 100vh;
+  background-color: #0a0a0a;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.bg-texture {
+  background-image: url('https://static.prod-images.emergentagent.com/jobs/29eccab8-46a1-4652-a1fc-9f1b6e3e2363/images/b350a5b415dc87298a71df713ca576fc552c136b069f26f5b05ec879d6e9f137.png');
+  background-repeat: repeat;
+  opacity: 0.2;
+  pointer-events: none;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.seat-button {
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.App-link {
-    color: #61dafb;
+.seat-button:hover:not(:disabled) {
+  transform: scale(1.1);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.seat-available {
+  background-color: #27272a;
+  border: 1px solid #3f3f46;
+}
+
+.seat-selected {
+  background-color: #e0ff00;
+  border: 1px solid #e0ff00;
+  color: #0a0a0a;
+}
+
+.seat-booked {
+  background-color: #18181b;
+  border: 1px solid #18181b;
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.seat-vip {
+  border: 2px solid #00f0ff;
+}
+
+.btn-volt {
+  background-color: #e0ff00;
+  color: #0a0a0a;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-volt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(224, 255, 0, 0.3);
+}
+
+.event-card {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.event-card:hover {
+  border-color: #00f0ff;
+  transform: translateY(-4px);
 }

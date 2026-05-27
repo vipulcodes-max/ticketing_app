@@ -1,0 +1,448 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { useAuth, formatApiErrorDetail } from '../contexts/AuthContext';
+import { ArrowLeft, Plus, CalendarBlank, MapPin, Ticket, Trash, CurrencyInr } from '@phosphor-icons/react';
+import { toast } from 'sonner';
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+const AdminPanel = () => {
+  const [events, setEvents] = useState([]);
+  const [bookings, setBookings] = useState([]);
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+    date: '',
+    time: '',
+    venue: '',
+    image_url: 'https://images.unsplash.com/photo-1665035212282-3e117d618b36?w=800',
+    rows: 10,
+    seats_per_row: 10,
+    ticket_types: [
+      { name: 'Regular', price: 500, color: '#a1a1aa', available_count: 50 },
+      { name: 'VIP', price: 1000, color: '#00f0ff', available_count: 30 },
+    ],
+  });
+
+  useEffect(() => {
+    if (!user || user.role !== 'admin') {
+      navigate('/');
+      return;
+    }
+    fetchData();
+  }, [user]);
+
+  const fetchData = async () => {
+    try {
+      const [eventsRes, bookingsRes] = await Promise.all([
+        axios.get(`${API}/events`),
+        axios.get(`${API}/admin/bookings`, { withCredentials: true }),
+      ]);
+      setEvents(eventsRes.data);
+      setBookings(bookingsRes.data);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      toast.error('Failed to load data');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleTicketTypeChange = (index, field, value) => {
+    const updatedTypes = [...formData.ticket_types];
+    updatedTypes[index][field] = field === 'price' || field === 'available_count' ? parseInt(value) : value;
+    setFormData({ ...formData, ticket_types: updatedTypes });
+  };
+
+  const addTicketType = () => {
+    setFormData({
+      ...formData,
+      ticket_types: [...formData.ticket_types, { name: '', price: 0, color: '#a1a1aa', available_count: 0 }],
+    });
+  };
+
+  const removeTicketType = (index) => {
+    const updatedTypes = formData.ticket_types.filter((_, i) => i !== index);
+    setFormData({ ...formData, ticket_types: updatedTypes });
+  };
+
+  const handleCreateEvent = async (e) => {
+    e.preventDefault();
+    try {
+      const payload = {
+        ...formData,
+        rows: parseInt(formData.rows),
+        seats_per_row: parseInt(formData.seats_per_row),
+        total_seats: parseInt(formData.rows) * parseInt(formData.seats_per_row),
+      };
+      await axios.post(`${API}/events`, payload, { withCredentials: true });
+      toast.success('Event created successfully!');
+      setShowCreateForm(false);
+      fetchData();
+      // Reset form
+      setFormData({
+        title: '',
+        description: '',
+        date: '',
+        time: '',
+        venue: '',
+        image_url: 'https://images.unsplash.com/photo-1665035212282-3e117d618b36?w=800',
+        rows: 10,
+        seats_per_row: 10,
+        ticket_types: [
+          { name: 'Regular', price: 500, color: '#a1a1aa', available_count: 50 },
+          { name: 'VIP', price: 1000, color: '#00f0ff', available_count: 30 },
+        ],
+      });
+    } catch (error) {
+      console.error('Error creating event:', error);
+      toast.error(formatApiErrorDetail(error.response?.data?.detail) || 'Failed to create event');
+    }
+  };
+
+  const handleDeleteEvent = async (eventId) => {
+    if (!window.confirm('Are you sure you want to delete this event?')) return;
+    try {
+      await axios.delete(`${API}/events/${eventId}`, { withCredentials: true });
+      toast.success('Event deleted successfully');
+      fetchData();
+    } catch (error) {
+      console.error('Error deleting event:', error);
+      toast.error('Failed to delete event');
+    }
+  };
+
+  const calculateRevenue = () => {
+    return bookings.reduce((sum, booking) => sum + booking.total_amount, 0);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0a]" data-testid="admin-panel">
+      <div className="absolute inset-0 bg-texture" />
+
+      {/* Header */}
+      <header className="relative z-10 border-b border-[#27272a] bg-[#18181b]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+          <button
+            onClick={() => navigate('/')}
+            data-testid="back-to-home-button"
+            className="flex items-center gap-2 text-[#fafafa] hover:text-[#e0ff00] transition-colors duration-200"
+          >
+            <ArrowLeft size={24} weight="duotone" />
+            <span className="uppercase text-sm tracking-wide font-medium">Back to Home</span>
+          </button>
+          <button
+            onClick={() => setShowCreateForm(!showCreateForm)}
+            data-testid="create-event-button"
+            className="px-6 py-2 btn-volt uppercase text-sm tracking-wide font-bold flex items-center gap-2"
+          >
+            <Plus size={20} weight="bold" />
+            Create Event
+          </button>
+        </div>
+      </header>
+
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 className="text-4xl lg:text-5xl font-bold text-[#fafafa] mb-8 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+          Admin Panel
+        </h1>
+
+        {/* Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12" data-testid="admin-stats">
+          <div className="bg-[#18181b] border border-[#27272a] p-6">
+            <div className="text-[#a1a1aa] text-sm uppercase tracking-wide mb-2">Total Events</div>
+            <div className="text-4xl font-bold text-[#e0ff00]">{events.length}</div>
+          </div>
+          <div className="bg-[#18181b] border border-[#27272a] p-6">
+            <div className="text-[#a1a1aa] text-sm uppercase tracking-wide mb-2">Total Bookings</div>
+            <div className="text-4xl font-bold text-[#00f0ff]">{bookings.length}</div>
+          </div>
+          <div className="bg-[#18181b] border border-[#27272a] p-6">
+            <div className="text-[#a1a1aa] text-sm uppercase tracking-wide mb-2">Total Revenue</div>
+            <div className="text-4xl font-bold text-[#34c759]">₹{calculateRevenue()}</div>
+          </div>
+        </div>
+
+        {/* Create Event Form */}
+        {showCreateForm && (
+          <div className="bg-[#18181b] border border-[#27272a] p-8 mb-12" data-testid="create-event-form">
+            <h2 className="text-2xl font-bold text-[#fafafa] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+              Create New Event
+            </h2>
+            <form onSubmit={handleCreateEvent} className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Title</label>
+                  <input
+                    type="text"
+                    name="title"
+                    value={formData.title}
+                    onChange={handleInputChange}
+                    data-testid="event-title-input"
+                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Venue</label>
+                  <input
+                    type="text"
+                    name="venue"
+                    value={formData.venue}
+                    onChange={handleInputChange}
+                    data-testid="event-venue-input"
+                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Description</label>
+                <textarea
+                  name="description"
+                  value={formData.description}
+                  onChange={handleInputChange}
+                  data-testid="event-description-input"
+                  className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                  rows={3}
+                  required
+                />
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Date</label>
+                  <input
+                    type="date"
+                    name="date"
+                    value={formData.date}
+                    onChange={handleInputChange}
+                    data-testid="event-date-input"
+                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Time</label>
+                  <input
+                    type="time"
+                    name="time"
+                    value={formData.time}
+                    onChange={handleInputChange}
+                    data-testid="event-time-input"
+                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Rows</label>
+                  <input
+                    type="number"
+                    name="rows"
+                    value={formData.rows}
+                    onChange={handleInputChange}
+                    data-testid="event-rows-input"
+                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    min="1"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-[#fafafa] mb-2 uppercase tracking-wide">Seats Per Row</label>
+                  <input
+                    type="number"
+                    name="seats_per_row"
+                    value={formData.seats_per_row}
+                    onChange={handleInputChange}
+                    data-testid="event-seats-per-row-input"
+                    className="w-full bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#fafafa] mb-4 uppercase tracking-wide">Ticket Types</label>
+                {formData.ticket_types.map((ticket, index) => (
+                  <div key={index} className="grid md:grid-cols-5 gap-4 mb-4 items-end">
+                    <input
+                      type="text"
+                      placeholder="Name"
+                      value={ticket.name}
+                      onChange={(e) => handleTicketTypeChange(index, 'name', e.target.value)}
+                      className="bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                      required
+                    />
+                    <input
+                      type="number"
+                      placeholder="Price"
+                      value={ticket.price}
+                      onChange={(e) => handleTicketTypeChange(index, 'price', e.target.value)}
+                      className="bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                      min="0"
+                      required
+                    />
+                    <input
+                      type="number"
+                      placeholder="Available Count"
+                      value={ticket.available_count}
+                      onChange={(e) => handleTicketTypeChange(index, 'available_count', e.target.value)}
+                      className="bg-[#27272a] border border-[#27272a] text-[#fafafa] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e0ff00]"
+                      min="0"
+                      required
+                    />
+                    <input
+                      type="color"
+                      value={ticket.color}
+                      onChange={(e) => handleTicketTypeChange(index, 'color', e.target.value)}
+                      className="bg-[#27272a] border border-[#27272a] h-12 px-2"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removeTicketType(index)}
+                      className="px-4 py-3 bg-[#ff3b30] text-[#fafafa] hover:bg-opacity-80 transition-colors duration-200"
+                    >
+                      <Trash size={20} weight="duotone" />
+                    </button>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  onClick={addTicketType}
+                  className="px-4 py-2 border border-[#e0ff00] text-[#e0ff00] hover:bg-[#e0ff00] hover:text-[#0a0a0a] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
+                >
+                  + Add Ticket Type
+                </button>
+              </div>
+
+              <div className="flex gap-4">
+                <button
+                  type="submit"
+                  data-testid="submit-event-button"
+                  className="px-8 py-3 btn-volt uppercase text-sm tracking-wide font-bold"
+                >
+                  Create Event
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowCreateForm(false)}
+                  className="px-8 py-3 border border-[#27272a] text-[#fafafa] hover:border-[#a1a1aa] transition-colors duration-200 uppercase text-sm tracking-wide font-medium"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        {/* Events List */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-[#fafafa] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+            Events
+          </h2>
+          {loading ? (
+            <div className="text-center py-12">
+              <div className="text-[#a1a1aa] text-lg">Loading...</div>
+            </div>
+          ) : events.length === 0 ? (
+            <div className="text-center py-12 bg-[#18181b] border border-[#27272a] p-8">
+              <p className="text-[#a1a1aa] text-lg">No events created yet.</p>
+            </div>
+          ) : (
+            <div className="space-y-4" data-testid="events-list">
+              {events.map((event) => (
+                <div
+                  key={event.id}
+                  className="bg-[#18181b] border border-[#27272a] p-6 flex justify-between items-center"
+                  data-testid={`event-item-${event.id}`}
+                >
+                  <div className="flex-1">
+                    <h3 className="text-xl font-bold text-[#fafafa] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                      {event.title}
+                    </h3>
+                    <div className="flex flex-wrap gap-4 text-sm text-[#a1a1aa]">
+                      <div className="flex items-center gap-2">
+                        <CalendarBlank size={16} weight="duotone" className="text-[#00f0ff]" />
+                        <span>{event.date} at {event.time}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <MapPin size={16} weight="duotone" className="text-[#00f0ff]" />
+                        <span>{event.venue}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => handleDeleteEvent(event.id)}
+                    data-testid={`delete-event-${event.id}`}
+                    className="px-4 py-2 text-[#ff3b30] hover:bg-[#27272a] transition-colors duration-200 flex items-center gap-2"
+                  >
+                    <Trash size={20} weight="duotone" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Bookings List */}
+        <div>
+          <h2 className="text-2xl font-bold text-[#fafafa] mb-6 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+            All Bookings
+          </h2>
+          {bookings.length === 0 ? (
+            <div className="text-center py-12 bg-[#18181b] border border-[#27272a] p-8">
+              <p className="text-[#a1a1aa] text-lg">No bookings yet.</p>
+            </div>
+          ) : (
+            <div className="space-y-4" data-testid="bookings-list">
+              {bookings.map((booking) => (
+                <div
+                  key={booking.id}
+                  className="bg-[#18181b] border border-[#27272a] p-6"
+                  data-testid={`booking-item-${booking.id}`}
+                >
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+                    <div className="flex-1">
+                      <h3 className="text-lg font-bold text-[#fafafa] mb-2 uppercase tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, sans-serif' }}>
+                        {booking.event_title}
+                      </h3>
+                      <div className="space-y-1 text-sm text-[#a1a1aa]">
+                        <div>
+                          Customer: {booking.user_id ? 'Registered User' : `${booking.guest_name} (${booking.guest_email})`}
+                        </div>
+                        <div>Seats: {booking.seats.map((s) => `${s.row}${s.number}`).join(', ')}</div>
+                        <div>Ticket Type: {booking.ticket_type}</div>
+                        <div>Booked: {new Date(booking.created_at).toLocaleString()}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-[#e0ff00]">₹{booking.total_amount}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default AdminPanel;

@@ -1,0 +1,52 @@
+{
+  "summary": "Backend + frontend smoke tests for QuickTix ticket platform. 11/14 backend tests pass. CRITICAL: All booking endpoints (POST /api/bookings/create, GET /api/bookings/my-bookings) return 500 due to a KeyError ('id') in get_current_user — user dict stores '_id' (string) but booking code reads user['id']. This breaks the entire booking flow (guest, authenticated, my-bookings). Auth, event CRUD, admin panel APIs and frontend home/login/admin pages work.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/bookings/create", "issue": "Returns 500 KeyError: 'id'. In get_current_user (server.py:73) user dict is keyed by '_id' (after str conversion) but create_booking (line 369) reads user['id']. Fix: add user['id'] = str(user['_id']) (or rename) before returning, and ensure UserResponse mapping aligns.", "priority": "CRITICAL"},
+      {"endpoint": "GET /api/bookings/my-bookings", "issue": "Returns 500 KeyError: 'id'. Same root cause: filter uses user['id'] (line 438) but get_current_user does not set 'id' key.", "priority": "CRITICAL"},
+      {"endpoint": "POST /api/bookings/create (seat reservation)", "issue": "Mongo update at line 384 uses dict comprehension `{f'seats.$[elem].status': 'reserved' for elem in seat_identifiers}` — keys collide (all identical) so only one update occurs, and no arrayFilters are passed for the positional `$[elem]` operator. Even after fixing the auth bug, seats will not be marked reserved correctly. Use $set with arrayFilters=[{'elem.row':r,'elem.number':n}] or update each seat individually.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/auth/logout", "issue": "delete_cookie does not pass samesite='lax' / secure attributes used during set_cookie. Some browsers may not clear cookies correctly."},
+      {"endpoint": "GET /api/events", "issue": "Event list projection includes only certain fields but seats array isn’t excluded by an explicit Pydantic-validated response; while OK, get_event detail leaks the full seats array (intended for seat map) — acceptable, but no _id leak detected."},
+      {"endpoint": "POST /api/auth/login", "issue": "Cookies set with secure=False even in production; for an HTTPS preview URL this still works but is not best practice."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Login / Register forms", "issue": "Form inputs and submit buttons lack data-testid attributes, making automated testing brittle (had to rely on input[type=...] selectors).", "selector": "input, button[type='submit']", "priority": "MEDIUM"},
+      {"component": "Event card image", "issue": "Test event image fails to load (placeholder example.com URL); UI shows broken-image alt text rather than a graceful fallback.", "selector": "img[alt='TEST Event ...']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Booking / Seat selection / Razorpay checkout", "issue": "Cannot be exercised end-to-end because POST /api/bookings/create returns 500 (see backend critical). Frontend therefore never receives a razorpay_order_id and the Razorpay modal cannot open.", "affected_selectors": ["EventDetail booking button", "Razorpay checkout modal"]},
+      {"flow": "My Bookings page", "issue": "Will fail to load list because GET /api/bookings/my-bookings returns 500 for the same KeyError.", "affected_selectors": ["/my-bookings route"]}
+    ],
+    "design_issues": [
+      {"screen": "Home / Admin", "issues": ["Dark theme with volt-yellow accent renders correctly", "No obvious contrast issues observed in smoke test"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "FIX (critical): In server.py get_current_user, set user['id'] = str(user['_id']) (or replace usages of user['id'] with user['_id']). This unblocks all booking endpoints.",
+    "FIX (high): Rewrite seat reservation mongo update in create_booking to correctly mark each selected seat as 'reserved' (use arrayFilters or per-seat updates).",
+    "Add data-testid attributes to login/register/admin/event-detail interactive elements for stable e2e testing.",
+    "Pass samesite & path consistently to response.delete_cookie in /auth/logout.",
+    "After fixing above, re-run /app/backend/tests/backend_test.py and run an e2e Playwright test through guest checkout to verify Razorpay order_id is returned and modal opens."
+  ],
+  "critical_code_review_comments": [
+    "server.py is a single 510-line file mixing auth, events, bookings, payments — should be split into routers/services for maintainability.",
+    "get_current_user inconsistency between '_id' and 'id' caused the booking outage — add a UserOut helper to normalize.",
+    "Seat reservation update logic is incorrect (dict-comprehension bug) and silently fails — would have shipped broken without testing.",
+    "verify_payment does not require auth; an attacker who guesses booking_id + a valid Razorpay signature could mark another user's booking complete. Consider tying booking_id to authenticated user or guest_email.",
+    "No pagination on /api/admin/bookings (limit 500) and /api/events (limit 100) — fine for MVP but flag for scale.",
+    "CORS origin is read once at startup from FRONTEND_URL — OK but no fallback list."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py", "/app/test_reports/iteration_1.json", "/app/test_reports/pytest/pytest_results.xml"],
+  "success_rate": {"backend": "78% (11/14)", "frontend": "Home/Login/Admin load; booking flow blocked by backend"},
+  "test_credentials": "admin@ticketplatform.com / Admin@123 (admin); test users registered dynamically with random emails",
+  "seed_data_creation": "Admin-created test event 'TEST Event ...' with VIP/Regular/Economy ticket types and 6x10 seat map. Two booking attempts created Razorpay order objects via SDK but DB writes for bookings ultimately failed due to KeyError after order creation.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Re-run /app/backend/tests/backend_test.py after main agent fixes user id KeyError and seat-reservation update bug. Then run Playwright e2e: home → event detail → select seat → guest checkout form → verify Razorpay modal opens (do NOT complete payment in test mode). Also verify reserved seats are visually disabled after create_booking. Admin and event endpoints already verified working.",
+  "rca of the issue": "Booking 500s root-caused via backend.err.log → 'KeyError: id'. In server.py:70-75 get_current_user converts ObjectId via user['_id'] = str(user['_id']) but never adds an 'id' key. Downstream create_booking (line 369: user['id']) and get_my_bookings (line 438: user['id']) raise KeyError, which FastAPI surfaces as 500. Reproduced with: POST /api/bookings/create as both guest (no auth header — passes silently due to try/except around get_current_user, then KeyError happens later when user is None? NO — user is None for guest, but the line `user['id'] if user else None` should be safe; however the 500 still occurs because get_current_user itself raises HTTPException 401 inside the try/except — that part works. For guest the failure must come from elsewhere — re-check). On closer inspection guest booking 500 likely originates from the seat-reservation update bug (invalid arrayFilters usage); authenticated booking 500 originates from user['id'] KeyError. Both must be fixed."
+}
