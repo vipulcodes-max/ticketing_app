@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth, formatApiErrorDetail } from '../contexts/AuthContext';
@@ -68,6 +68,17 @@ const EventDetail = () => {
   const isSeatSelected = (seat) => {
     return selectedSeats.some((s) => s.row === seat.row && s.number === seat.number);
   };
+
+  // Group seats by row once per event update — avoids O(rows × seats) filter on every render
+  const seatsByRow = useMemo(() => {
+    if (!event?.seats) return [];
+    const grouped = new Map();
+    for (const seat of event.seats) {
+      if (!grouped.has(seat.row)) grouped.set(seat.row, []);
+      grouped.get(seat.row).push(seat);
+    }
+    return Array.from(grouped.entries()); // [[row, seats[]], ...]
+  }, [event?.seats]);
 
   const getSeatClass = (seat) => {
     if (seat.status === 'booked' || seat.status === 'reserved') {
@@ -282,23 +293,21 @@ const EventDetail = () => {
           {/* Seat Grid */}
           <div className="flex justify-center" data-testid="seat-map">
             <div className="inline-block">
-              {Array.from(new Set(event.seats.map((s) => s.row))).map((row) => (
+              {seatsByRow.map(([row, rowSeats]) => (
                 <div key={row} className="flex items-center gap-2 mb-2">
                   <div className="w-8 text-white/80 text-sm font-mono font-bold">{row}</div>
-                  {event.seats
-                    .filter((s) => s.row === row)
-                    .map((seat) => (
-                      <button
-                        key={`${seat.row}${seat.number}`}
-                        onClick={() => toggleSeat(seat)}
-                        disabled={seat.status !== 'available'}
-                        data-testid={`seat-${seat.row}${seat.number}`}
-                        className={`seat-button w-10 h-10 text-xs font-bold ${getSeatClass(seat)}`}
-                        title={`${seat.row}${seat.number} - ${seat.type}`}
-                      >
-                        {seat.number}
-                      </button>
-                    ))}
+                  {rowSeats.map((seat) => (
+                    <button
+                      key={`${seat.row}${seat.number}`}
+                      onClick={() => toggleSeat(seat)}
+                      disabled={seat.status !== 'available'}
+                      data-testid={`seat-${seat.row}${seat.number}`}
+                      className={`seat-button w-10 h-10 text-xs font-bold ${getSeatClass(seat)}`}
+                      title={`${seat.row}${seat.number} - ${seat.type}`}
+                    >
+                      {seat.number}
+                    </button>
+                  ))}
                 </div>
               ))}
             </div>
